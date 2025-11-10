@@ -1,0 +1,4205 @@
+query-id,corpus-id,score,query-text,document-text,split
+q19605,d19605,1,python check if a variable is iterable,"def is_iterable_but_not_string(obj):
+    """"""
+    Determine whether or not obj is iterable but not a string (eg, a list, set, tuple etc).
+    """"""
+    return hasattr(obj, '__iter__') and not isinstance(obj, str) and not isinstance(obj, bytes)",valid
+q19606,d19606,1,how to prevent a file from modifying python,"def make_file_readable (filename):
+    """"""Make file user readable if it is not a link.""""""
+    if not os.path.islink(filename):
+        util.set_mode(filename, stat.S_IRUSR)",valid
+q19607,d19607,1,how to make functions that returns a function python,"def apply(filter):
+    """"""Manufacture decorator that filters return value with given function.
+
+    ``filter``:
+      Callable that takes a single parameter.
+    """"""
+    def decorator(callable):
+        return lambda *args, **kwargs: filter(callable(*args, **kwargs))
+    return decorator",valid
+q19608,d19608,1,how to print without moving cursor python,"def ensure_newline(self):
+        """"""
+        use before any custom printing when using the progress iter to ensure
+        your print statement starts on a new line instead of at the end of a
+        progress line
+        """"""
+        DECTCEM_SHOW = '\033[?25h'  # show cursor
+        AT_END = DECTCEM_SHOW + '\n'
+        if not self._cursor_at_newline:
+            self.write(AT_END)
+            self._cursor_at_newline = True",valid
+q19609,d19609,1,calculate an average in python using the count of an array,"def variance(arr):
+  """"""variance of the values, must have 2 or more entries.
+
+  :param arr: list of numbers
+  :type arr: number[] a number array
+  :return: variance
+  :rtype: float
+
+  """"""
+  avg = average(arr)
+  return sum([(float(x)-avg)**2 for x in arr])/float(len(arr)-1)",valid
+q19610,d19610,1,how to make a 2d array with booleans in python,"def is_bool_matrix(l):
+    r""""""Checks if l is a 2D numpy array of bools
+
+    """"""
+    if isinstance(l, np.ndarray):
+        if l.ndim == 2 and (l.dtype == bool):
+            return True
+    return False",valid
+q19611,d19611,1,check if a variable is an array python,"def is_integer_array(val):
+    """"""
+    Checks whether a variable is a numpy integer array.
+
+    Parameters
+    ----------
+    val
+        The variable to check.
+
+    Returns
+    -------
+    bool
+        True if the variable is a numpy integer array. Otherwise False.
+
+    """"""
+    return is_np_array(val) and issubclass(val.dtype.type, np.integer)",valid
+q19612,d19612,1,python 3 remove directory recursively,"def rrmdir(directory):
+    """"""
+    Recursivly delete a directory
+
+    :param directory: directory to remove
+    """"""
+    for root, dirs, files in os.walk(directory, topdown=False):
+        for name in files:
+            os.remove(os.path.join(root, name))
+        for name in dirs:
+            os.rmdir(os.path.join(root, name))
+    os.rmdir(directory)",valid
+q19613,d19613,1,x limit and y limit in python,"def values(self):
+        """"""Gets the user enter max and min values of where the 
+        raster points should appear on the y-axis
+
+        :returns: (float, float) -- (min, max) y-values to bound the raster plot by
+        """"""
+        lower = float(self.lowerSpnbx.value())
+        upper = float(self.upperSpnbx.value())
+        return (lower, upper)",valid
+q19614,d19614,1,python string formatting in list,"def list_formatter(handler, item, value):
+    """"""Format list.""""""
+    return u', '.join(str(v) for v in value)",valid
+q19615,d19615,1,get distinct in list python,"def distinct(xs):
+    """"""Get the list of distinct values with preserving order.""""""
+    # don't use collections.OrderedDict because we do support Python 2.6
+    seen = set()
+    return [x for x in xs if x not in seen and not seen.add(x)]",valid
+q19616,d19616,1,python read dot file,"def graph_from_dot_file(path):
+    """"""Load graph as defined by a DOT file.
+    
+    The file is assumed to be in DOT format. It will
+    be loaded, parsed and a Dot class will be returned, 
+    representing the graph.
+    """"""
+    
+    fd = file(path, 'rb')
+    data = fd.read()
+    fd.close()
+    
+    return graph_from_dot_data(data)",valid
+q19617,d19617,1,traverse all but the last item in a list in python,"def butlast(iterable):
+    """"""Yield all items from ``iterable`` except the last one.
+
+    >>> list(butlast(['spam', 'eggs', 'ham']))
+    ['spam', 'eggs']
+
+    >>> list(butlast(['spam']))
+    []
+
+    >>> list(butlast([]))
+    []
+    """"""
+    iterable = iter(iterable)
+    try:
+        first = next(iterable)
+    except StopIteration:
+        return
+    for second in iterable:
+        yield first
+        first = second",valid
+q19618,d19618,1,python buffer is smaller than requested size,"def _read_stream_for_size(stream, buf_size=65536):
+    """"""Reads a stream discarding the data read and returns its size.""""""
+    size = 0
+    while True:
+        buf = stream.read(buf_size)
+        size += len(buf)
+        if not buf:
+            break
+    return size",valid
+q19619,d19619,1,how to read file from aws s3 using python s3fs,"def s3_get(url: str, temp_file: IO) -> None:
+    """"""Pull a file directly from S3.""""""
+    s3_resource = boto3.resource(""s3"")
+    bucket_name, s3_path = split_s3_path(url)
+    s3_resource.Bucket(bucket_name).download_fileobj(s3_path, temp_file)",valid
+q19620,d19620,1,python wrapper function for a method,"def Proxy(f):
+  """"""A helper to create a proxy method in a class.""""""
+
+  def Wrapped(self, *args):
+    return getattr(self, f)(*args)
+
+  return Wrapped",valid
+q19621,d19621,1,how to check value is int or float python,"def is_float(value):
+    """"""must be a float""""""
+    return isinstance(value, float) or isinstance(value, int) or isinstance(value, np.float64), float(value)",valid
+q19622,d19622,1,how to join two data frames python,"def cross_join(df1, df2):
+    """"""
+    Return a dataframe that is a cross between dataframes
+    df1 and df2
+
+    ref: https://github.com/pydata/pandas/issues/5401
+    """"""
+    if len(df1) == 0:
+        return df2
+
+    if len(df2) == 0:
+        return df1
+
+    # Add as lists so that the new index keeps the items in
+    # the order that they are added together
+    all_columns = pd.Index(list(df1.columns) + list(df2.columns))
+    df1['key'] = 1
+    df2['key'] = 1
+    return pd.merge(df1, df2, on='key').loc[:, all_columns]",valid
+q19623,d19623,1,how to execute a parser script in python,"def cli_run():
+    """"""docstring for argparse""""""
+    parser = argparse.ArgumentParser(description='Stupidly simple code answers from StackOverflow')
+    parser.add_argument('query', help=""What's the problem ?"", type=str, nargs='+')
+    parser.add_argument('-t','--tags', help='semicolon separated tags -> python;lambda')
+    args = parser.parse_args()
+    main(args)",valid
+q19624,d19624,1,python add default value,"def setdefault(obj, field, default):
+    """"""Set an object's field to default if it doesn't have a value""""""
+    setattr(obj, field, getattr(obj, field, default))",valid
+q19625,d19625,1,how to remove empty elements in a list python,"def unique(seq):
+    """"""Return the unique elements of a collection even if those elements are
+       unhashable and unsortable, like dicts and sets""""""
+    cleaned = []
+    for each in seq:
+        if each not in cleaned:
+            cleaned.append(each)
+    return cleaned",valid
+q19626,d19626,1,validating an input is an integer python,"def clean_int(x) -> int:
+    """"""
+    Returns its parameter as an integer, or raises
+    ``django.forms.ValidationError``.
+    """"""
+    try:
+        return int(x)
+    except ValueError:
+        raise forms.ValidationError(
+            ""Cannot convert to integer: {}"".format(repr(x)))",valid
+q19627,d19627,1,how to detect if list in python has no elements,"def contains_empty(features):
+    """"""Check features data are not empty
+
+    :param features: The features data to check.
+    :type features: list of numpy arrays.
+
+    :return: True if one of the array is empty, False else.
+
+    """"""
+    if not features:
+        return True
+    for feature in features:
+        if feature.shape[0] == 0:
+            return True
+    return False",valid
+q19628,d19628,1,how to move cursor to the next line in python,"def _go_to_line(editor, line):
+    """"""
+    Move cursor to this line in the current buffer.
+    """"""
+    b = editor.application.current_buffer
+    b.cursor_position = b.document.translate_row_col_to_index(max(0, int(line) - 1), 0)",valid
+q19629,d19629,1,definition python nonetype to int,"def test_value(self, value):
+        """"""Test if value is an instance of int.""""""
+        if not isinstance(value, int):
+            raise ValueError('expected int value: ' + str(type(value)))",valid
+q19630,d19630,1,how to truncate to two decimals in python,"def truncate(value: Decimal, n_digits: int) -> Decimal:
+    """"""Truncates a value to a number of decimals places""""""
+    return Decimal(math.trunc(value * (10 ** n_digits))) / (10 ** n_digits)",valid
+q19631,d19631,1,python enable executable permisions on file,"def add_exec_permission_to(target_file):
+    """"""Add executable permissions to the file
+
+    :param target_file: the target file whose permission to be changed
+    """"""
+    mode = os.stat(target_file).st_mode
+    os.chmod(target_file, mode | stat.S_IXUSR)",valid
+q19632,d19632,1,how to calculate manhattan distance in python,"def _manhattan_distance(vec_a, vec_b):
+    """"""Return manhattan distance between two lists of numbers.""""""
+    if len(vec_a) != len(vec_b):
+        raise ValueError('len(vec_a) must equal len(vec_b)')
+    return sum(map(lambda a, b: abs(a - b), vec_a, vec_b))",valid
+q19633,d19633,1,python longest directed path,"def dag_longest_path(graph, source, target):
+    """"""
+    Finds the longest path in a dag between two nodes
+    """"""
+    if source == target:
+        return [source]
+    allpaths = nx.all_simple_paths(graph, source, target)
+    longest_path = []
+    for l in allpaths:
+        if len(l) > len(longest_path):
+            longest_path = l
+    return longest_path",valid
+q19634,d19634,1,how to tell what you python path is,"def getpackagepath():
+    """"""
+     *Get the root path for this python package - used in unit testing code*
+    """"""
+    moduleDirectory = os.path.dirname(__file__)
+    packagePath = os.path.dirname(__file__) + ""/../""
+
+    return packagePath",valid
+q19635,d19635,1,bin data into integers python,"def to_bin(data, width):
+    """"""
+    Convert an unsigned integer to a numpy binary array with the first
+    element the MSB and the last element the LSB.
+    """"""
+    data_str = bin(data & (2**width-1))[2:].zfill(width)
+    return [int(x) for x in tuple(data_str)]",valid
+q19636,d19636,1,how do i cut off leading zeroes in python,"def __remove_trailing_zeros(self, collection):
+        """"""Removes trailing zeroes from indexable collection of numbers""""""
+        index = len(collection) - 1
+        while index >= 0 and collection[index] == 0:
+            index -= 1
+
+        return collection[:index + 1]",valid
+q19637,d19637,1,accesing elements in a heap in python,"def fix(h, i):
+    """"""Rearrange the heap after the item at position i got updated.""""""
+    down(h, i, h.size())
+    up(h, i)",valid
+q19638,d19638,1,auto crop particular object from image in python,"def crop_box(im, box=False, **kwargs):
+    """"""Uses box coordinates to crop an image without resizing it first.""""""
+    if box:
+        im = im.crop(box)
+    return im",valid
+q19639,d19639,1,bi linear interpolation in python,"def _linear_interpolation(x, X, Y):
+    """"""Given two data points [X,Y], linearly interpolate those at x.
+    """"""
+    return (Y[1] * (x - X[0]) + Y[0] * (X[1] - x)) / (X[1] - X[0])",valid
+q19640,d19640,1,python check for all numeric types,"def is_numeric_dtype(dtype):
+    """"""Return ``True`` if ``dtype`` is a numeric type.""""""
+    dtype = np.dtype(dtype)
+    return np.issubsctype(getattr(dtype, 'base', None), np.number)",valid
+q19641,d19641,1,join list of strings with character python,"def delimited(items, character='|'):
+    """"""Returns a character delimited version of the provided list as a Python string""""""
+    return '|'.join(items) if type(items) in (list, tuple, set) else items",valid
+q19642,d19642,1,how to use chain with a json file python,"def json_iter (path):
+    """"""
+    iterator for JSON-per-line in a file pattern
+    """"""
+    with open(path, 'r') as f:
+        for line in f.readlines():
+            yield json.loads(line)",valid
+q19643,d19643,1,validate credit card number in python using string input,"def is_valid(number):
+    """"""determines whether the card number is valid.""""""
+    n = str(number)
+    if not n.isdigit():
+        return False
+    return int(n[-1]) == get_check_digit(n[:-1])",valid
+q19644,d19644,1,cython python2 bool function,"def isbinary(*args):
+    """"""Checks if value can be part of binary/bitwise operations.""""""
+    return all(map(lambda c: isnumber(c) or isbool(c), args))",valid
+q19645,d19645,1,python list remove list indices must be,"def rm_empty_indices(*args):
+    """"""
+    Remove unwanted list indices. First argument is the list
+    of indices to remove. Other elements are the lists
+    to trim.
+    """"""
+    rm_inds = args[0]
+
+    if not rm_inds:
+        return args[1:]
+
+    keep_inds = [i for i in range(len(args[1])) if i not in rm_inds]
+
+    return [[a[i] for i in keep_inds] for a in args[1:]]",valid
+q19646,d19646,1,how to eliminate instances in python,"def clear_instance(cls):
+        """"""unset _instance for this class and singleton parents.
+        """"""
+        if not cls.initialized():
+            return
+        for subclass in cls._walk_mro():
+            if isinstance(subclass._instance, cls):
+                # only clear instances that are instances
+                # of the calling class
+                subclass._instance = None",valid
+q19647,d19647,1,calculate standard deviation using python,"def stderr(a):
+    """"""
+    Calculate the standard error of a.
+    """"""
+    return np.nanstd(a) / np.sqrt(sum(np.isfinite(a)))",valid
+q19648,d19648,1,intialize a list with size and 0 python,"def __init__(self, capacity=10):
+        """"""
+        Initialize python List with capacity of 10 or user given input.
+        Python List type is a dynamic array, so we have to restrict its
+        dynamic nature to make it work like a static array.
+        """"""
+        super().__init__()
+        self._array = [None] * capacity
+        self._front = 0
+        self._rear = 0",valid
+q19649,d19649,1,instagram login python requests,"def login(self, user: str, passwd: str) -> None:
+        """"""Log in to instagram with given username and password and internally store session object.
+
+        :raises InvalidArgumentException: If the provided username does not exist.
+        :raises BadCredentialsException: If the provided password is wrong.
+        :raises ConnectionException: If connection to Instagram failed.
+        :raises TwoFactorAuthRequiredException: First step of 2FA login done, now call :meth:`Instaloader.two_factor_login`.""""""
+        self.context.login(user, passwd)",valid
+q19650,d19650,1,python image detect shape,"def get_shape(img):
+    """"""Return the shape of img.
+
+    Paramerers
+    -----------
+    img:
+
+    Returns
+    -------
+    shape: tuple
+    """"""
+    if hasattr(img, 'shape'):
+        shape = img.shape
+    else:
+        shape = img.get_data().shape
+    return shape",valid
+q19651,d19651,1,how to rotate an array 90 degrees in python,"def rotateImage(image, angle):
+    """"""
+        rotates a 2d array to a multiple of 90 deg.
+        0 = default
+        1 = 90 deg. cw
+        2 = 180 deg.
+        3 = 90 deg. ccw
+    """"""
+    image = [list(row) for row in image]
+
+    for n in range(angle % 4):
+        image = list(zip(*image[::-1]))
+
+    return image",valid
+q19652,d19652,1,python flask deployment static path,"def staticdir():
+    """"""Return the location of the static data directory.""""""
+    root = os.path.abspath(os.path.dirname(__file__))
+    return os.path.join(root, ""static"")",valid
+q19653,d19653,1,python 'worksheet' object is not callable,"def add_chart(self, chart, row, col):
+        """"""
+        Adds a chart to the worksheet at (row, col).
+
+        :param xltable.Chart Chart: chart to add to the workbook.
+        :param int row: Row to add the chart at.
+        """"""
+        self.__charts.append((chart, (row, col)))",valid
+q19654,d19654,1,how to covert a data set to series in python,"def from_series(cls, series):
+        """"""Convert a pandas.Series into an xarray.DataArray.
+
+        If the series's index is a MultiIndex, it will be expanded into a
+        tensor product of one-dimensional coordinates (filling in missing
+        values with NaN). Thus this operation should be the inverse of the
+        `to_series` method.
+        """"""
+        # TODO: add a 'name' parameter
+        name = series.name
+        df = pd.DataFrame({name: series})
+        ds = Dataset.from_dataframe(df)
+        return ds[name]",valid
+q19655,d19655,1,python dataset get first 50 rows,"def genfirstvalues(cursor: Cursor, arraysize: int = 1000) \
+        -> Generator[Any, None, None]:
+    """"""
+    Generate the first value in each row.
+
+    Args:
+        cursor: the cursor
+        arraysize: split fetches into chunks of this many records
+
+    Yields:
+        the first value of each row
+    """"""
+    return (row[0] for row in genrows(cursor, arraysize))",valid
+q19656,d19656,1,how to check in python if token is person or not,"def contains(self, token: str) -> bool:
+        """"""Return if the token is in the list or not.""""""
+        self._validate_token(token)
+        return token in self",valid
+q19657,d19657,1,number of standard deviations python from a fit,"def sem(inlist):
+    """"""
+Returns the estimated standard error of the mean (sx-bar) of the
+values in the passed list.  sem = stdev / sqrt(n)
+
+Usage:   lsem(inlist)
+""""""
+    sd = stdev(inlist)
+    n = len(inlist)
+    return sd / math.sqrt(n)",valid
+q19658,d19658,1,python cgi form get value,"def get(key, default=None):
+    """""" return the key from the request
+    """"""
+    data = get_form() or get_query_string()
+    return data.get(key, default)",valid
+q19659,d19659,1,python receive **kwargs pass on **kwargs,"def use_kwargs(self, *args, **kwargs) -> typing.Callable:
+        """"""Decorator that injects parsed arguments into a view function or method.
+
+        Receives the same arguments as `webargs.core.Parser.use_kwargs`.
+
+        """"""
+        return super().use_kwargs(*args, **kwargs)",valid
+q19660,d19660,1,python white space check,"def _check_whitespace(string):
+    """"""
+    Make sure thre is no whitespace in the given string. Will raise a
+    ValueError if whitespace is detected
+    """"""
+    if string.count(' ') + string.count('\t') + string.count('\n') > 0:
+        raise ValueError(INSTRUCTION_HAS_WHITESPACE)",valid
+q19661,d19661,1,how to check for eof in python,"def eof(fd):
+    """"""Determine if end-of-file is reached for file fd.""""""
+    b = fd.read(1)
+    end = len(b) == 0
+    if not end:
+        curpos = fd.tell()
+        fd.seek(curpos - 1)
+    return end",valid
+q19662,d19662,1,how to clear python variables at begining of code,"def clear_globals_reload_modules(self):
+        """"""Clears globals and reloads modules""""""
+
+        self.code_array.clear_globals()
+        self.code_array.reload_modules()
+
+        # Clear result cache
+        self.code_array.result_cache.clear()",valid
+q19663,d19663,1,how to check if sql connection is open in python,"def raw_connection_from(engine_or_conn):
+    """"""Extract a raw_connection and determine if it should be automatically closed.
+
+    Only connections opened by this package will be closed automatically.
+    """"""
+    if hasattr(engine_or_conn, 'cursor'):
+        return engine_or_conn, False
+    if hasattr(engine_or_conn, 'connection'):
+        return engine_or_conn.connection, False
+    return engine_or_conn.raw_connection(), True",valid
+q19664,d19664,1,select rows if a field is null in python,"def selectnone(table, field, complement=False):
+    """"""Select rows where the given field is `None`.""""""
+
+    return select(table, field, lambda v: v is None, complement=complement)",valid
+q19665,d19665,1,plot remove axis python,"def axes_off(ax):
+    """"""Get rid of all axis ticks, lines, etc.
+    """"""
+    ax.set_frame_on(False)
+    ax.axes.get_yaxis().set_visible(False)
+    ax.axes.get_xaxis().set_visible(False)",valid
+q19666,d19666,1,python check is object is defined,"def is_defined(self, objtxt, force_import=False):
+        """"""Return True if object is defined""""""
+        return self.interpreter.is_defined(objtxt, force_import)",valid
+q19667,d19667,1,python remove characters from query,"def filter_query_string(query):
+    """"""
+        Return a version of the query string with the _e, _k and _s values
+        removed.
+    """"""
+    return '&'.join([q for q in query.split('&')
+        if not (q.startswith('_k=') or q.startswith('_e=') or q.startswith('_s'))])",valid
+q19668,d19668,1,"python, get timezone info in python","def get_timezone() -> Tuple[datetime.tzinfo, str]:
+    """"""Discover the current time zone and it's standard string representation (for source{d}).""""""
+    dt = get_datetime_now().astimezone()
+    tzstr = dt.strftime(""%z"")
+    tzstr = tzstr[:-2] + "":"" + tzstr[-2:]
+    return dt.tzinfo, tzstr",valid
+q19669,d19669,1,python how to replace a string with underscores,"def normalise_string(string):
+    """""" Strips trailing whitespace from string, lowercases it and replaces
+        spaces with underscores
+    """"""
+    string = (string.strip()).lower()
+    return re.sub(r'\W+', '_', string)",valid
+q19670,d19670,1,code to take the transpose of a matrix in python,"def transpose(table):
+    """"""
+    transpose matrix
+    """"""
+    t = []
+    for i in range(0, len(table[0])):
+        t.append([row[i] for row in table])
+    return t",valid
+q19671,d19671,1,python check if two images are the same,"def is_same_shape(self, other_im, check_channels=False):
+        """""" Checks if two images have the same height and width (and optionally channels).
+
+        Parameters
+        ----------
+        other_im : :obj:`Image`
+            image to compare
+        check_channels : bool
+            whether or not to check equality of the channels
+
+        Returns
+        -------
+        bool
+            True if the images are the same shape, False otherwise
+        """"""
+        if self.height == other_im.height and self.width == other_im.width:
+            if check_channels and self.channels != other_im.channels:
+                return False
+            return True
+        return False",valid
+q19672,d19672,1,is string python conditional,"def is_identifier(string):
+    """"""Check if string could be a valid python identifier
+
+    :param string: string to be tested
+    :returns: True if string can be a python identifier, False otherwise
+    :rtype: bool
+    """"""
+    matched = PYTHON_IDENTIFIER_RE.match(string)
+    return bool(matched) and not keyword.iskeyword(string)",valid
+q19673,d19673,1,python function to remove headers,"def remove_hop_by_hop_headers(headers):
+    """"""Remove all HTTP/1.1 ""Hop-by-Hop"" headers from a list or
+    :class:`Headers` object.  This operation works in-place.
+
+    .. versionadded:: 0.5
+
+    :param headers: a list or :class:`Headers` object.
+    """"""
+    headers[:] = [
+        (key, value) for key, value in headers if not is_hop_by_hop_header(key)
+    ]",valid
+q19674,d19674,1,python custom type from list comprehension,"def coerce(self, value):
+        """"""Convert from whatever is given to a list of scalars for the lookup_field.""""""
+        if isinstance(value, dict):
+            value = [value]
+        if not isiterable_notstring(value):
+            value = [value]
+        return [coerce_single_instance(self.lookup_field, v) for v in value]",valid
+q19675,d19675,1,returns random number in standardn normal distribution python,"def rlognormal(mu, tau, size=None):
+    """"""
+    Return random lognormal variates.
+    """"""
+
+    return np.random.lognormal(mu, np.sqrt(1. / tau), size)",valid
+q19676,d19676,1,record training time python,"def on_train_end(self, logs):
+        """""" Print training time at end of training """"""
+        duration = timeit.default_timer() - self.train_start
+        print('done, took {:.3f} seconds'.format(duration))",valid
+q19677,d19677,1,python how to get stem of filename,"def guess_title(basename):
+    """""" Attempt to guess the title from the filename """"""
+
+    base, _ = os.path.splitext(basename)
+    return re.sub(r'[ _-]+', r' ', base).title()",valid
+q19678,d19678,1,python direct all print output to log file,"def log_no_newline(self, msg):
+      """""" print the message to the predefined log file without newline """"""
+      self.print2file(self.logfile, False, False, msg)",valid
+q19679,d19679,1,how to get contents fromtext file python,"def read_text_from_file(path: str) -> str:
+    """""" Reads text file contents """"""
+    with open(path) as text_file:
+        content = text_file.read()
+
+    return content",valid
+q19680,d19680,1,how to remove the duplicates in list in python,"def remove_duplicates(lst):
+    """"""
+    Emulate what a Python ``set()`` does, but keeping the element's order.
+    """"""
+    dset = set()
+    return [l for l in lst if l not in dset and not dset.add(l)]",valid
+q19681,d19681,1,how to conduct a delaunay triangulation python,"def computeDelaunayTriangulation(points):
+    """""" Takes a list of point objects (which must have x and y fields).
+        Returns a list of 3-tuples: the indices of the points that form a
+        Delaunay triangle.
+    """"""
+    siteList = SiteList(points)
+    context  = Context()
+    context.triangulate = True
+    voronoi(siteList,context)
+    return context.triangles",valid
+q19682,d19682,1,python how to check dtype,"def is_string_dtype(arr_or_dtype):
+    """"""
+    Check whether the provided array or dtype is of the string dtype.
+
+    Parameters
+    ----------
+    arr_or_dtype : array-like
+        The array or dtype to check.
+
+    Returns
+    -------
+    boolean
+        Whether or not the array or dtype is of the string dtype.
+
+    Examples
+    --------
+    >>> is_string_dtype(str)
+    True
+    >>> is_string_dtype(object)
+    True
+    >>> is_string_dtype(int)
+    False
+    >>>
+    >>> is_string_dtype(np.array(['a', 'b']))
+    True
+    >>> is_string_dtype(pd.Series([1, 2]))
+    False
+    """"""
+
+    # TODO: gh-15585: consider making the checks stricter.
+    def condition(dtype):
+        return dtype.kind in ('O', 'S', 'U') and not is_period_dtype(dtype)
+    return _is_dtype(arr_or_dtype, condition)",valid
+q19683,d19683,1,cast object of type bytes to string python,"def to_str(obj):
+    """"""Attempts to convert given object to a string object
+    """"""
+    if not isinstance(obj, str) and PY3 and isinstance(obj, bytes):
+        obj = obj.decode('utf-8')
+    return obj if isinstance(obj, string_types) else str(obj)",valid
+q19684,d19684,1,python remove repeated elements in list,"def dedupe_list(seq):
+    """"""
+    Utility function to remove duplicates from a list
+    :param seq: The sequence (list) to deduplicate
+    :return: A list with original duplicates removed
+    """"""
+    seen = set()
+    return [x for x in seq if not (x in seen or seen.add(x))]",valid
+q19685,d19685,1,python smooth an array,"def smooth_array(array, amount=1):
+    """"""
+
+    Returns the nearest-neighbor (+/- amount) smoothed array.
+    This does not modify the array or slice off the funny end points.
+
+    """"""
+    if amount==0: return array
+
+    # we have to store the old values in a temp array to keep the
+    # smoothing from affecting the smoothing
+    new_array = _n.array(array)
+
+    for n in range(len(array)):
+        new_array[n] = smooth(array, n, amount)
+
+    return new_array",valid
+q19686,d19686,1,python dictionary get case insensistive key,"def get_case_insensitive_dict_key(d: Dict, k: str) -> Optional[str]:
+    """"""
+    Within the dictionary ``d``, find a key that matches (in case-insensitive
+    fashion) the key ``k``, and return it (or ``None`` if there isn't one).
+    """"""
+    for key in d.keys():
+        if k.lower() == key.lower():
+            return key
+    return None",valid
+q19687,d19687,1,key in sorted function python,"def sort_func(self, key):
+        """"""Sorting logic for `Quantity` objects.""""""
+        if key == self._KEYS.VALUE:
+            return 'aaa'
+        if key == self._KEYS.SOURCE:
+            return 'zzz'
+        return key",valid
+q19688,d19688,1,indexes of sorted list python,"def _index_ordering(redshift_list):
+        """"""
+
+        :param redshift_list: list of redshifts
+        :return: indexes in acending order to be evaluated (from z=0 to z=z_source)
+        """"""
+        redshift_list = np.array(redshift_list)
+        sort_index = np.argsort(redshift_list)
+        return sort_index",valid
+q19689,d19689,1,using color in python printouts,"def cprint(string, fg=None, bg=None, end='\n', target=sys.stdout):
+    """"""Print a colored string to the target handle.
+
+    fg and bg specify foreground- and background colors, respectively. The
+    remaining keyword arguments are the same as for Python's built-in print
+    function. Colors are returned to their defaults before the function
+    returns.
+
+    """"""
+    _color_manager.set_color(fg, bg)
+    target.write(string + end)
+    target.flush()  # Needed for Python 3.x
+    _color_manager.set_defaults()",valid
+q19690,d19690,1,how to check 2 strings are the same in python,"def indexes_equal(a: Index, b: Index) -> bool:
+    """"""
+    Are two indexes equal? Checks by comparing ``str()`` versions of them.
+    (AM UNSURE IF THIS IS ENOUGH.)
+    """"""
+    return str(a) == str(b)",valid
+q19691,d19691,1,python check that can open file,"def is_readable(filename):
+    """"""Check if file is a regular file and is readable.""""""
+    return os.path.isfile(filename) and os.access(filename, os.R_OK)",valid
+q19692,d19692,1,python calculate log likelihood normal distributino,"def ln_norm(x, mu, sigma=1.0):
+    """""" Natural log of scipy norm function truncated at zero """"""
+    return np.log(stats.norm(loc=mu, scale=sigma).pdf(x))",valid
+q19693,d19693,1,python make directory exists,"def ensure_dir(f):
+    """""" Ensure a a file exists and if not make the relevant path """"""
+    d = os.path.dirname(f)
+    if not os.path.exists(d):
+        os.makedirs(d)",valid
+q19694,d19694,1,python redirect stdout on screen and to file,"def redirect_output(fileobj):
+    """"""Redirect standard out to file.""""""
+    old = sys.stdout
+    sys.stdout = fileobj
+    try:
+        yield fileobj
+    finally:
+        sys.stdout = old",valid
+q19695,d19695,1,python closing db connection,"def close_database_session(session):
+    """"""Close connection with the database""""""
+
+    try:
+        session.close()
+    except OperationalError as e:
+        raise DatabaseError(error=e.orig.args[1], code=e.orig.args[0])",valid
+q19696,d19696,1,python request cookie get,"def parse_cookies(self, req, name, field):
+        """"""Pull the value from the cookiejar.""""""
+        return core.get_value(req.COOKIES, name, field)",valid
+q19697,d19697,1,delete empty elements in list python3,"def unique(seq):
+    """"""Return the unique elements of a collection even if those elements are
+       unhashable and unsortable, like dicts and sets""""""
+    cleaned = []
+    for each in seq:
+        if each not in cleaned:
+            cleaned.append(each)
+    return cleaned",valid
+q19698,d19698,1,python how to dump to json file,"def save(self, fname):
+        """""" Saves the dictionary in json format
+        :param fname: file to save to
+        """"""
+        with open(fname, 'wb') as f:
+            json.dump(self, f)",valid
+q19699,d19699,1,python redirect stdout to 2 places,"def redirect_stdout(new_stdout):
+    """"""Redirect the stdout
+
+    Args:
+        new_stdout (io.StringIO): New stdout to use instead
+    """"""
+    old_stdout, sys.stdout = sys.stdout, new_stdout
+    try:
+        yield None
+    finally:
+        sys.stdout = old_stdout",valid
+q19700,d19700,1,python 2to3 whole directory,"def command_py2to3(args):
+    """"""
+    Apply '2to3' tool (Python2 to Python3 conversion tool) to Python sources.
+    """"""
+    from lib2to3.main import main
+    sys.exit(main(""lib2to3.fixes"", args=args.sources))",valid
+q19701,d19701,1,python how to skip subsequent lines,"def _skip_section(self):
+        """"""Skip a section""""""
+        self._last = self._f.readline()
+        while len(self._last) > 0 and len(self._last[0].strip()) == 0:
+            self._last = self._f.readline()",valid
+q19702,d19702,1,python get git branch name,"def get_git_branch(git_path='git'):
+    """"""Returns the name of the current git branch
+    """"""
+    branch_match = call((git_path, 'rev-parse', '--symbolic-full-name', 'HEAD'))
+    if branch_match == ""HEAD"":
+        return None
+    else:
+        return os.path.basename(branch_match)",valid
+q19703,d19703,1,python how to check if email and password exist,"def check_auth(email, password):
+    """"""Check if a username/password combination is valid.
+    """"""
+    try:
+        user = User.get(User.email == email)
+    except User.DoesNotExist:
+        return False
+    return password == user.password",valid
+q19704,d19704,1,get the date from a string python,"def _read_date_from_string(str1):
+    """"""
+    Reads the date from a string in the format YYYY/MM/DD and returns
+    :class: datetime.date
+    """"""
+    full_date = [int(x) for x in str1.split('/')]
+    return datetime.date(full_date[0], full_date[1], full_date[2])",valid
+q19705,d19705,1,python get index of lowest value in list,"def find_le(a, x):
+    """"""Find rightmost value less than or equal to x.""""""
+    i = bs.bisect_right(a, x)
+    if i: return i - 1
+    raise ValueError",valid
+q19706,d19706,1,python write lines on new line next,"def write_line(self, line, count=1):
+        """"""writes the line and count newlines after the line""""""
+        self.write(line)
+        self.write_newlines(count)",valid
+q19707,d19707,1,int to bool in python,"def is_int(value):
+    """"""Return `True` if ``value`` is an integer.""""""
+    if isinstance(value, bool):
+        return False
+    try:
+        int(value)
+        return True
+    except (ValueError, TypeError):
+        return False",valid
+q19708,d19708,1,python numpy array how to return rows not include nan,"def ma(self):
+        """"""Represent data as a masked array.
+
+        The array is returned with column-first indexing, i.e. for a data file with
+        columns X Y1 Y2 Y3 ... the array a will be a[0] = X, a[1] = Y1, ... .
+
+        inf and nan are filtered via :func:`numpy.isfinite`.
+        """"""
+        a = self.array
+        return numpy.ma.MaskedArray(a, mask=numpy.logical_not(numpy.isfinite(a)))",valid
+q19709,d19709,1,comparing sets python with boolean and set,"def isetdiff_flags(list1, list2):
+    """"""
+    move to util_iter
+    """"""
+    set2 = set(list2)
+    return (item not in set2 for item in list1)",valid
+q19710,d19710,1,python cast string to custom type,"def text(value, encoding=""utf-8"", errors=""strict""):
+    """"""Convert a value to str on Python 3 and unicode on Python 2.""""""
+    if isinstance(value, text_type):
+        return value
+    elif isinstance(value, bytes):
+        return text_type(value, encoding, errors)
+    else:
+        return text_type(value)",valid
+q19711,d19711,1,filter a dictionary in python and only return the key,"def filter_dict(d, keys):
+    """"""
+    Creates a new dict from an existing dict that only has the given keys
+    """"""
+    return {k: v for k, v in d.items() if k in keys}",valid
+q19712,d19712,1,datetime to epoch python2,"def _dt_to_epoch(dt):
+        """"""Convert datetime to epoch seconds.""""""
+        try:
+            epoch = dt.timestamp()
+        except AttributeError:  # py2
+            epoch = (dt - datetime(1970, 1, 1)).total_seconds()
+        return epoch",valid
+q19713,d19713,1,python how to remove extra spaces in a string,"def sanitize_word(s):
+    """"""Remove non-alphanumerical characters from metric word.
+    And trim excessive underscores.
+    """"""
+    s = re.sub('[^\w-]+', '_', s)
+    s = re.sub('__+', '_', s)
+    return s.strip('_')",valid
+q19714,d19714,1,running python on your webserver,"def web(host, port):
+    """"""Start web application""""""
+    from .webserver.web import get_app
+    get_app().run(host=host, port=port)",valid
+q19715,d19715,1,python check if date is valid,"def valid_date(x: str) -> bool:
+    """"""
+    Retrun ``True`` if ``x`` is a valid YYYYMMDD date;
+    otherwise return ``False``.
+    """"""
+    try:
+        if x != dt.datetime.strptime(x, DATE_FORMAT).strftime(DATE_FORMAT):
+            raise ValueError
+        return True
+    except ValueError:
+        return False",valid
+q19716,d19716,1,python milliseconds delta time to float,"def datetime_delta_to_ms(delta):
+    """"""
+    Given a datetime.timedelta object, return the delta in milliseconds
+    """"""
+    delta_ms = delta.days * 24 * 60 * 60 * 1000
+    delta_ms += delta.seconds * 1000
+    delta_ms += delta.microseconds / 1000
+    delta_ms = int(delta_ms)
+    return delta_ms",valid
+q19717,d19717,1,python reusing an iterator,"def reset(self):
+		""""""
+		Resets the iterator to the start.
+
+		Any remaining values in the current iteration are discarded.
+		""""""
+		self.__iterator, self.__saved = itertools.tee(self.__saved)",valid
+q19718,d19718,1,finding the median in python 3,"def median_high(data):
+    """"""Return the high median of data.
+
+    When the number of data points is odd, the middle value is returned.
+    When it is even, the larger of the two middle values is returned.
+
+    """"""
+    data = sorted(data)
+    n = len(data)
+    if n == 0:
+        raise StatisticsError(""no median for empty data"")
+    return data[n // 2]",valid
+q19719,d19719,1,how to delete the element in list at a particular index in python,"def pop(self, index=-1):
+		""""""Remove and return the item at index.""""""
+		value = self._list.pop(index)
+		del self._dict[value]
+		return value",valid
+q19720,d19720,1,how to test if two files are the same in python,"def is_same_file (filename1, filename2):
+    """"""Check if filename1 and filename2 point to the same file object.
+    There can be false negatives, ie. the result is False, but it is
+    the same file anyway. Reason is that network filesystems can create
+    different paths to the same physical file.
+    """"""
+    if filename1 == filename2:
+        return True
+    if os.name == 'posix':
+        return os.path.samefile(filename1, filename2)
+    return is_same_filename(filename1, filename2)",valid
+q19721,d19721,1,add a header to a csv in python,"def writeCSV(data, headers, csvFile):
+  """"""Write data with column headers to a CSV.""""""
+  with open(csvFile, ""wb"") as f:
+    writer = csv.writer(f, delimiter="","")
+    writer.writerow(headers)
+    writer.writerows(data)",valid
+q19722,d19722,1,python delete logfile still in use,"def DeleteLog() -> None:
+        """"""Delete log file.""""""
+        if os.path.exists(Logger.FileName):
+            os.remove(Logger.FileName)",valid
+q19723,d19723,1,truncate a number after certain amount of decimals in python,"def truncate(value: Decimal, n_digits: int) -> Decimal:
+    """"""Truncates a value to a number of decimals places""""""
+    return Decimal(math.trunc(value * (10 ** n_digits))) / (10 ** n_digits)",valid
+q19724,d19724,1,join list of empty strings and strings python,"def join(mapping, bind, values):
+    """""" Merge all the strings. Put space between them. """"""
+    return [' '.join([six.text_type(v) for v in values if v is not None])]",valid
+q19725,d19725,1,how to make upper and lower case string the same in python,"def clean(some_string, uppercase=False):
+    """"""
+    helper to clean up an input string
+    """"""
+    if uppercase:
+        return some_string.strip().upper()
+    else:
+        return some_string.strip().lower()",valid
+q19726,d19726,1,python count whitespace characters,"def _count_leading_whitespace(text):
+  """"""Returns the number of characters at the beginning of text that are whitespace.""""""
+  idx = 0
+  for idx, char in enumerate(text):
+    if not char.isspace():
+      return idx
+  return idx + 1",valid
+q19727,d19727,1,does cos and sin in python use degrees or radians,"def cos_sin_deg(deg):
+    """"""Return the cosine and sin for the given angle
+    in degrees, with special-case handling of multiples
+    of 90 for perfect right angles
+    """"""
+    deg = deg % 360.0
+    if deg == 90.0:
+        return 0.0, 1.0
+    elif deg == 180.0:
+        return -1.0, 0
+    elif deg == 270.0:
+        return 0, -1.0
+    rad = math.radians(deg)
+    return math.cos(rad), math.sin(rad)",valid
+q19728,d19728,1,python add to two values,"def __add__(self, other):
+        """"""Handle the `+` operator.""""""
+        return self._handle_type(other)(self.value + other.value)",valid
+q19729,d19729,1,create conda environment for python 2,"def create_conda_env(sandbox_dir, env_name, dependencies, options=()):
+    """"""
+    Create a conda environment inside the current sandbox for the given list of dependencies and options.
+
+    Parameters
+    ----------
+    sandbox_dir : str
+    env_name : str
+    dependencies : list
+        List of conda specs
+    options
+        List of additional options to pass to conda.  Things like [""-c"", ""conda-forge""]
+
+    Returns
+    -------
+    (env_dir, env_name)
+    """"""
+
+    env_dir = os.path.join(sandbox_dir, env_name)
+    cmdline = [""conda"", ""create"", ""--yes"", ""--copy"", ""--quiet"", ""-p"", env_dir] + list(options) + dependencies
+
+    log.info(""Creating conda environment: "")
+    log.info(""  command line: %s"", cmdline)
+    subprocess.check_call(cmdline, stderr=subprocess.PIPE, stdout=subprocess.PIPE)
+    log.debug(""Environment created"")
+
+    return env_dir, env_name",valid
+q19730,d19730,1,python check two image same,"def is_same_shape(self, other_im, check_channels=False):
+        """""" Checks if two images have the same height and width (and optionally channels).
+
+        Parameters
+        ----------
+        other_im : :obj:`Image`
+            image to compare
+        check_channels : bool
+            whether or not to check equality of the channels
+
+        Returns
+        -------
+        bool
+            True if the images are the same shape, False otherwise
+        """"""
+        if self.height == other_im.height and self.width == other_im.width:
+            if check_channels and self.channels != other_im.channels:
+                return False
+            return True
+        return False",valid
+q19731,d19731,1,python prettyprint object with str,"def _get_pretty_string(obj):
+    """"""Return a prettier version of obj
+
+    Parameters
+    ----------
+    obj : object
+        Object to pretty print
+
+    Returns
+    -------
+    s : str
+        Pretty print object repr
+    """"""
+    sio = StringIO()
+    pprint.pprint(obj, stream=sio)
+    return sio.getvalue()",valid
+q19732,d19732,1,python ndarray fast iterate,"def _npiter(arr):
+    """"""Wrapper for iterating numpy array""""""
+    for a in np.nditer(arr, flags=[""refs_ok""]):
+        c = a.item()
+        if c is not None:
+            yield c",valid
+q19733,d19733,1,python2 get value from dict with default value,"def get_value(key, obj, default=missing):
+    """"""Helper for pulling a keyed value off various types of objects""""""
+    if isinstance(key, int):
+        return _get_value_for_key(key, obj, default)
+    return _get_value_for_keys(key.split('.'), obj, default)",valid
+q19734,d19734,1,python iterator of a dictionary,"def itervalues(d, **kw):
+    """"""Return an iterator over the values of a dictionary.""""""
+    if not PY2:
+        return iter(d.values(**kw))
+    return d.itervalues(**kw)",valid
+q19735,d19735,1,how to load a string file in python,"def load_feature(fname, language):
+    """""" Load and parse a feature file. """"""
+
+    fname = os.path.abspath(fname)
+    feat = parse_file(fname, language)
+    return feat",valid
+q19736,d19736,1,split on multiple tokens python split,"def split(text: str) -> List[str]:
+    """"""Split a text into a list of tokens.
+
+    :param text: the text to split
+    :return: tokens
+    """"""
+    return [word for word in SEPARATOR.split(text) if word.strip(' \t')]",valid
+q19737,d19737,1,generate white noise in python,"def normal_noise(points):
+    """"""Init a noise variable.""""""
+    return np.random.rand(1) * np.random.randn(points, 1) \
+        + random.sample([2, -2], 1)",valid
+q19738,d19738,1,connect to python ftp server host,"def connect(host, port, username, password):
+        """"""Connect and login to an FTP server and return ftplib.FTP object.""""""
+        # Instantiate ftplib client
+        session = ftplib.FTP()
+
+        # Connect to host without auth
+        session.connect(host, port)
+
+        # Authenticate connection
+        session.login(username, password)
+        return session",valid
+q19739,d19739,1,extract number of channels in an image python,"def numchannels(samples:np.ndarray) -> int:
+    """"""
+    return the number of channels present in samples
+
+    samples: a numpy array as returned by sndread
+
+    for multichannel audio, samples is always interleaved,
+    meaning that samples[n] returns always a frame, which
+    is either a single scalar for mono audio, or an array
+    for multichannel audio.
+    """"""
+    if len(samples.shape) == 1:
+        return 1
+    else:
+        return samples.shape[1]",valid
+q19740,d19740,1,how to create a sort key in python,"def sort_key(x):
+    """"""
+    >>> sort_key(('name', ('ROUTE', 'URL')))
+    -3
+    """"""
+    name, (r, u) = x
+    return - len(u) + u.count('}') * 100",valid
+q19741,d19741,1,calculate mid points between numbers python,"def _mid(pt1, pt2):
+    """"""
+    (Point, Point) -> Point
+    Return the point that lies in between the two input points.
+    """"""
+    (x0, y0), (x1, y1) = pt1, pt2
+    return 0.5 * (x0 + x1), 0.5 * (y0 + y1)",valid
+q19742,d19742,1,call a list of dictinaries data from ajax in python flask,"def convert_ajax_data(self, field_data):
+        """"""
+        Due to the way Angular organizes it model, when this Form data is sent using Ajax,
+        then for this kind of widget, the sent data has to be converted into a format suitable
+        for Django's Form validation.
+        """"""
+        data = [key for key, val in field_data.items() if val]
+        return data",valid
+q19743,d19743,1,python function compare length of 2 strings,"def count_string_diff(a,b):
+    """"""Return the number of characters in two strings that don't exactly match""""""
+    shortest = min(len(a), len(b))
+    return sum(a[i] != b[i] for i in range(shortest))",valid
+q19744,d19744,1,protobuf python dictionary f dictionary,"def MessageToDict(message,
+                  including_default_value_fields=False,
+                  preserving_proto_field_name=False):
+  """"""Converts protobuf message to a JSON dictionary.
+
+  Args:
+    message: The protocol buffers message instance to serialize.
+    including_default_value_fields: If True, singular primitive fields,
+        repeated fields, and map fields will always be serialized.  If
+        False, only serialize non-empty fields.  Singular message fields
+        and oneof fields are not affected by this option.
+    preserving_proto_field_name: If True, use the original proto field
+        names as defined in the .proto file. If False, convert the field
+        names to lowerCamelCase.
+
+  Returns:
+    A dict representation of the JSON formatted protocol buffer message.
+  """"""
+  printer = _Printer(including_default_value_fields,
+                     preserving_proto_field_name)
+  # pylint: disable=protected-access
+  return printer._MessageToJsonObject(message)",valid
+q19745,d19745,1,python get sort index numpy array,"def argsort_indices(a, axis=-1):
+    """"""Like argsort, but returns an index suitable for sorting the
+    the original array even if that array is multidimensional
+    """"""
+    a = np.asarray(a)
+    ind = list(np.ix_(*[np.arange(d) for d in a.shape]))
+    ind[axis] = a.argsort(axis)
+    return tuple(ind)",valid
+q19746,d19746,1,python how to lemmatizer,"def register_modele(self, modele: Modele):
+        """""" Register a modele onto the lemmatizer
+
+        :param modele: Modele to register
+        """"""
+        self.lemmatiseur._modeles[modele.gr()] = modele",valid
+q19747,d19747,1,python histogram get number of bins,"def shape(self) -> Tuple[int, ...]:
+        """"""Shape of histogram's data.
+
+        Returns
+        -------
+        One-element tuple with the number of bins along each axis.
+        """"""
+        return tuple(bins.bin_count for bins in self._binnings)",valid
+q19748,d19748,1,check if array contains integer python,"def is_int_vector(l):
+    r""""""Checks if l is a numpy array of integers
+
+    """"""
+    if isinstance(l, np.ndarray):
+        if l.ndim == 1 and (l.dtype.kind == 'i' or l.dtype.kind == 'u'):
+            return True
+    return False",valid
+q19749,d19749,1,best way to get key against a value from python dictionary,"def get_key_by_value(dictionary, search_value):
+    """"""
+    searchs a value in a dicionary and returns the key of the first occurrence
+
+    :param dictionary: dictionary to search in
+    :param search_value: value to search for
+    """"""
+    for key, value in dictionary.iteritems():
+        if value == search_value:
+            return ugettext(key)",valid
+q19750,d19750,1,python datetime to microseconds since epoch,"def _DateToEpoch(date):
+  """"""Converts python datetime to epoch microseconds.""""""
+  tz_zero = datetime.datetime.utcfromtimestamp(0)
+  diff_sec = int((date - tz_zero).total_seconds())
+  return diff_sec * 1000000",valid
+q19751,d19751,1,how to know the proxies in a browser python,"def _GetProxies(self):
+    """"""Gather a list of proxies to use.""""""
+    # Detect proxies from the OS environment.
+    result = client_utils.FindProxies()
+
+    # Also try to connect directly if all proxies fail.
+    result.append("""")
+
+    # Also try all proxies configured in the config system.
+    result.extend(config.CONFIG[""Client.proxy_servers""])
+
+    return result",valid
+q19752,d19752,1,how to execute async in python,"def _run_sync(self, method: Callable, *args, **kwargs) -> Any:
+        """"""
+        Utility method to run commands synchronously for testing.
+        """"""
+        if self.loop.is_running():
+            raise RuntimeError(""Event loop is already running."")
+
+        if not self.is_connected:
+            self.loop.run_until_complete(self.connect())
+
+        task = asyncio.Task(method(*args, **kwargs), loop=self.loop)
+        result = self.loop.run_until_complete(task)
+
+        self.loop.run_until_complete(self.quit())
+
+        return result",valid
+q19753,d19753,1,cross validation python without sklearn,"def check_cv(self, y):
+        """"""Resolve which cross validation strategy is used.""""""
+        y_arr = None
+        if self.stratified:
+            # Try to convert y to numpy for sklearn's check_cv; if conversion
+            # doesn't work, still try.
+            try:
+                y_arr = to_numpy(y)
+            except (AttributeError, TypeError):
+                y_arr = y
+
+        if self._is_float(self.cv):
+            return self._check_cv_float()
+        return self._check_cv_non_float(y_arr)",valid
+q19754,d19754,1,remove zeros from a list in python,"def _remove_blank(l):
+        """""" Removes trailing zeros in the list of integers and returns a new list of integers""""""
+        ret = []
+        for i, _ in enumerate(l):
+            if l[i] == 0:
+                break
+            ret.append(l[i])
+        return ret",valid
+q19755,d19755,1,python grab every n elements,"def split_every(iterable, n):  # TODO: Remove this, or make it return a generator.
+    """"""
+    A generator of n-length chunks of an input iterable
+    """"""
+    i = iter(iterable)
+    piece = list(islice(i, n))
+    while piece:
+        yield piece
+        piece = list(islice(i, n))",valid
+q19756,d19756,1,how to do dot product vectors in python,"def dot_v3(v, w):
+    """"""Return the dotproduct of two vectors.""""""
+
+    return sum([x * y for x, y in zip(v, w)])",valid
+q19757,d19757,1,python garbage collector how to delete unnecessary,"def detach_all(self):
+        """"""
+        Detach from all tracked classes and objects.
+        Restore the original constructors and cleanse the tracking lists.
+        """"""
+        self.detach_all_classes()
+        self.objects.clear()
+        self.index.clear()
+        self._keepalive[:] = []",valid
+q19758,d19758,1,python check if row contains none,"def is_valid_row(cls, row):
+        """"""Indicates whether or not the given row contains valid data.""""""
+        for k in row.keys():
+            if row[k] is None:
+                return False
+        return True",valid
+q19759,d19759,1,how to remove border in image in python,"def border(self):
+        """"""Region formed by taking border elements.
+
+        :returns: :class:`jicimagelib.region.Region`
+        """"""
+
+        border_array = self.bitmap - self.inner.bitmap
+        return Region(border_array)",valid
+q19760,d19760,1,python regex substitute from dictionary,"def substitute(dict_, source):
+    """""" Perform re.sub with the patterns in the given dict
+    Args:
+      dict_: {pattern: repl}
+      source: str
+    """"""
+    d_esc = (re.escape(k) for k in dict_.keys())
+    pattern = re.compile('|'.join(d_esc))
+    return pattern.sub(lambda x: dict_[x.group()], source)",valid
+q19761,d19761,1,python change directory decorate,"def change_dir(directory):
+  """"""
+  Wraps a function to run in a given directory.
+
+  """"""
+  def cd_decorator(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+      org_path = os.getcwd()
+      os.chdir(directory)
+      func(*args, **kwargs)
+      os.chdir(org_path)
+    return wrapper
+  return cd_decorator",valid
+q19762,d19762,1,python register a service,"def register_service(self, service):
+        """"""
+            Register service into the system. Called by Services.
+        """"""
+        if service not in self.services:
+            self.services.append(service)",valid
+q19763,d19763,1,how to make a str all lowercasein python,"def to_camel(s):
+    """"""
+    :param string s: under_scored string to be CamelCased
+    :return: CamelCase version of input
+    :rtype: str
+    """"""
+    # r'(?!^)_([a-zA-Z]) original regex wasn't process first groups
+    return re.sub(r'_([a-zA-Z])', lambda m: m.group(1).upper(), '_' + s)",valid
+q19764,d19764,1,python 3 slice function,"def Slice(a, begin, size):
+    """"""
+    Slicing op.
+    """"""
+    return np.copy(a)[[slice(*tpl) for tpl in zip(begin, begin+size)]],",valid
+q19765,d19765,1,apply a list of functions python,"def compose(*funcs):
+    """"""compose a list of functions""""""
+    return lambda x: reduce(lambda v, f: f(v), reversed(funcs), x)",valid
+q19766,d19766,1,how to add size on the python,"def calculate_size(name, replace_existing_values):
+    """""" Calculates the request payload size""""""
+    data_size = 0
+    data_size += calculate_size_str(name)
+    data_size += BOOLEAN_SIZE_IN_BYTES
+    return data_size",valid
+q19767,d19767,1,how to clear a frame in python,"def reset(self):
+        """"""Reset analyzer state
+        """"""
+        self.prevframe = None
+        self.wasmoving = False
+        self.t0 = 0
+        self.ismoving = False",valid
+q19768,d19768,1,python not (condition1 and condition2),"def _not(condition=None, **kwargs):
+    """"""
+    Return the opposite of input condition.
+
+    :param condition: condition to process.
+
+    :result: not condition.
+    :rtype: bool
+    """"""
+
+    result = True
+
+    if condition is not None:
+        result = not run(condition, **kwargs)
+
+    return result",valid
+q19769,d19769,1,python check valid attribute names,"def _validate_key(self, key):
+        """"""Returns a boolean indicating if the attribute name is valid or not""""""
+        return not any([key.startswith(i) for i in self.EXCEPTIONS])",valid
+q19770,d19770,1,python get the date of creation of file,"def get_creation_datetime(filepath):
+    """"""
+    Get the date that a file was created.
+
+    Parameters
+    ----------
+    filepath : str
+
+    Returns
+    -------
+    creation_datetime : datetime.datetime or None
+    """"""
+    if platform.system() == 'Windows':
+        return datetime.fromtimestamp(os.path.getctime(filepath))
+    else:
+        stat = os.stat(filepath)
+        try:
+            return datetime.fromtimestamp(stat.st_birthtime)
+        except AttributeError:
+            # We're probably on Linux. No easy way to get creation dates here,
+            # so we'll settle for when its content was last modified.
+            return None",valid
+q19771,d19771,1,make values as strings in a list in python,"def vectorize(values):
+    """"""
+    Takes a value or list of values and returns a single result, joined by "",""
+    if necessary.
+    """"""
+    if isinstance(values, list):
+        return ','.join(str(v) for v in values)
+    return values",valid
+q19772,d19772,1,how to check if memory leak in python program,"def memory_full():
+    """"""Check if the memory is too full for further caching.""""""
+    current_process = psutil.Process(os.getpid())
+    return (current_process.memory_percent() >
+            config.MAXIMUM_CACHE_MEMORY_PERCENTAGE)",valid
+q19773,d19773,1,python assert data type check if array type,"def _assert_is_type(name, value, value_type):
+    """"""Assert that a value must be a given type.""""""
+    if not isinstance(value, value_type):
+        if type(value_type) is tuple:
+            types = ', '.join(t.__name__ for t in value_type)
+            raise ValueError('{0} must be one of ({1})'.format(name, types))
+        else:
+            raise ValueError('{0} must be {1}'
+                             .format(name, value_type.__name__))",valid
+q19774,d19774,1,how to check column value is null python,"def is_not_null(df: DataFrame, col_name: str) -> bool:
+    """"""
+    Return ``True`` if the given DataFrame has a column of the given
+    name (string), and there exists at least one non-NaN value in that
+    column; return ``False`` otherwise.
+    """"""
+    if (
+        isinstance(df, pd.DataFrame)
+        and col_name in df.columns
+        and df[col_name].notnull().any()
+    ):
+        return True
+    else:
+        return False",valid
+q19775,d19775,1,python sql server query date to datetime object,"def from_pydatetime(cls, pydatetime):
+        """"""
+        Creates sql datetime2 object from Python datetime object
+        ignoring timezone
+        @param pydatetime: Python datetime object
+        @return: sql datetime2 object
+        """"""
+        return cls(date=Date.from_pydate(pydatetime.date),
+                   time=Time.from_pytime(pydatetime.time))",valid
+q19776,d19776,1,python json print tree,"def prettyprint(d):
+        """"""Print dicttree in Json-like format. keys are sorted
+        """"""
+        print(json.dumps(d, sort_keys=True, 
+                         indent=4, separators=("","" , "": "")))",valid
+q19777,d19777,1,how to give x axis limits in python plot,"def set_xlimits(self, row, column, min=None, max=None):
+        """"""Set x-axis limits of a subplot.
+
+        :param row,column: specify the subplot.
+        :param min: minimal axis value
+        :param max: maximum axis value
+
+        """"""
+        subplot = self.get_subplot_at(row, column)
+        subplot.set_xlimits(min, max)",valid
+q19778,d19778,1,compute l2 norm in python,"def l2_norm(params):
+    """"""Computes l2 norm of params by flattening them into a vector.""""""
+    flattened, _ = flatten(params)
+    return np.dot(flattened, flattened)",valid
+q19779,d19779,1,how to log a variable without knowing its type in python,"def info(self, text):
+		"""""" Ajout d'un message de log de type INFO """"""
+		self.logger.info(""{}{}"".format(self.message_prefix, text))",valid
+q19780,d19780,1,"python map, delete key","def __remove_method(m: lmap.Map, key: T) -> lmap.Map:
+        """"""Swap the methods atom to remove method with key.""""""
+        return m.dissoc(key)",valid
+q19781,d19781,1,dictionarry type from python to c++,"def struct2dict(struct):
+    """"""convert a ctypes structure to a dictionary""""""
+    return {x: getattr(struct, x) for x in dict(struct._fields_).keys()}",valid
+q19782,d19782,1,axes3d view setting python 3,"def plot3d_init(fignum):
+    """"""
+    initializes 3D plot
+    """"""
+    from mpl_toolkits.mplot3d import Axes3D
+    fig = plt.figure(fignum)
+    ax = fig.add_subplot(111, projection='3d')
+    return ax",valid
+q19783,d19783,1,python get month start and end date by month and year,"def get_month_start_end_day():
+    """"""
+    Get the month start date a nd end date
+    """"""
+    t = date.today()
+    n = mdays[t.month]
+    return (date(t.year, t.month, 1), date(t.year, t.month, n))",valid
+q19784,d19784,1,python set that can take repeats,"def delete_duplicates(seq):
+    """"""
+    Remove duplicates from an iterable, preserving the order.
+
+    Args:
+        seq: Iterable of various type.
+
+    Returns:
+        list: List of unique objects.
+
+    """"""
+    seen = set()
+    seen_add = seen.add
+    return [x for x in seq if not (x in seen or seen_add(x))]",valid
+q19785,d19785,1,python flask request get form name,"def parse_form(self, req, name, field):
+        """"""Pull a form value from the request.""""""
+        return get_value(req.body_arguments, name, field)",valid
+q19786,d19786,1,python for comprehension sum,"def _accumulate(sequence, func):
+    """"""
+    Python2 accumulate implementation taken from
+    https://docs.python.org/3/library/itertools.html#itertools.accumulate
+    """"""
+    iterator = iter(sequence)
+    total = next(iterator)
+    yield total
+    for element in iterator:
+        total = func(total, element)
+        yield total",valid
+q19787,d19787,1,python draw image frombyte array,"def from_bytes(cls, b):
+		""""""Create :class:`PNG` from raw bytes.
+		
+		:arg bytes b: The raw bytes of the PNG file.
+		:rtype: :class:`PNG`
+		""""""
+		im = cls()
+		im.chunks = list(parse_chunks(b))
+		im.init()
+		return im",valid
+q19788,d19788,1,python get file last modified time datetime,"def get_time(filename):
+	""""""
+	Get the modified time for a file as a datetime instance
+	""""""
+	ts = os.stat(filename).st_mtime
+	return datetime.datetime.utcfromtimestamp(ts)",valid
+q19789,d19789,1,python first line from file,"def getfirstline(file, default):
+    """"""
+    Returns the first line of a file.
+    """"""
+    with open(file, 'rb') as fh:
+        content = fh.readlines()
+        if len(content) == 1:
+            return content[0].decode('utf-8').strip('\n')
+
+    return default",valid
+q19790,d19790,1,python break list into batches of 50,"def batch(items, size):
+    """"""Batches a list into a list of lists, with sub-lists sized by a specified
+    batch size.""""""
+    return [items[x:x + size] for x in xrange(0, len(items), size)]",valid
+q19791,d19791,1,how to see all python versions,"def all_versions(req):
+    """"""Get all versions of req from PyPI.""""""
+    import requests
+    url = ""https://pypi.python.org/pypi/"" + req + ""/json""
+    return tuple(requests.get(url).json()[""releases""].keys())",valid
+q19792,d19792,1,how to sort a list in alphabetic order python,"def natural_sort(list, key=lambda s:s):
+    """"""
+    Sort the list into natural alphanumeric order.
+    """"""
+    def get_alphanum_key_func(key):
+        convert = lambda text: int(text) if text.isdigit() else text
+        return lambda s: [convert(c) for c in re.split('([0-9]+)', key(s))]
+    sort_key = get_alphanum_key_func(key)
+    list.sort(key=sort_key)",valid
+q19793,d19793,1,python test path exists,"def _pip_exists(self):
+        """"""Returns True if pip exists inside the virtual environment. Can be
+        used as a naive way to verify that the environment is installed.""""""
+        return os.path.isfile(os.path.join(self.path, 'bin', 'pip'))",valid
+q19794,d19794,1,python check if object has attribute and if it is not none,"def hasattrs(object, *names):
+    """"""
+    Takes in an object and a variable length amount of named attributes,
+    and checks to see if the object has each property. If any of the
+    attributes are missing, this returns false.
+
+    :param object: an object that may or may not contain the listed attributes
+    :param names: a variable amount of attribute names to check for
+    :return: True if the object contains each named attribute, false otherwise
+    """"""
+    for name in names:
+        if not hasattr(object, name):
+            return False
+    return True",valid
+q19795,d19795,1,changing from list to string in python,"def list_to_str(list, separator=','):
+    """"""
+    >>> list = [0, 0, 7]
+    >>> list_to_str(list)
+    '0,0,7'
+    """"""
+    list = [str(x) for x in list]
+    return separator.join(list)",valid
+q19796,d19796,1,easy way to check is a boolean has changed in python,"def needs_check(self):
+        """"""
+        Check if enough time has elapsed to perform a check().
+
+        If this time has elapsed, a state change check through
+        has_state_changed() should be performed and eventually a sync().
+
+        :rtype: boolean
+        """"""
+        if self.lastcheck is None:
+            return True
+        return time.time() - self.lastcheck >= self.ipchangedetection_sleep",valid
+q19797,d19797,1,get result from cursor python,"def execute(self, cmd, *args, **kwargs):
+        """""" Execute the SQL command and return the data rows as tuples
+        """"""
+        self.cursor.execute(cmd, *args, **kwargs)",valid
+q19798,d19798,1,python get current loggers,"def _get_loggers():
+    """"""Return list of Logger classes.""""""
+    from .. import loader
+    modules = loader.get_package_modules('logger')
+    return list(loader.get_plugins(modules, [_Logger]))",valid
+q19799,d19799,1,python parse date strptime day of month no padd,"def parse(self, s):
+        """"""
+        Parses a date string formatted like ``YYYY-MM-DD``.
+        """"""
+        return datetime.datetime.strptime(s, self.date_format).date()",valid
+q19800,d19800,1,how to return the type of an object in python,"def is_integer(obj):
+    """"""Is this an integer.
+
+    :param object obj:
+    :return:
+    """"""
+    if PYTHON3:
+        return isinstance(obj, int)
+    return isinstance(obj, (int, long))",valid
+q19801,d19801,1,how to get the first and last index of element in list python,"def bisect_index(a, x):
+    """""" Find the leftmost index of an element in a list using binary search.
+
+    Parameters
+    ----------
+    a: list
+        A sorted list.
+    x: arbitrary
+        The element.
+
+    Returns
+    -------
+    int
+        The index.
+
+    """"""
+    i = bisect.bisect_left(a, x)
+    if i != len(a) and a[i] == x:
+        return i
+    raise ValueError",valid
+q19802,d19802,1,how to get a document in a collection using mongoengine api server in python,"def find_one(cls, *args, **kw):
+		""""""Get a single document from the collection this class is bound to.
+		
+		Additional arguments are processed according to `_prepare_find` prior to passing to PyMongo, where positional
+		parameters are interpreted as query fragments, parametric keyword arguments combined, and other keyword
+		arguments passed along with minor transformation.
+		
+		Automatically calls `to_mongo` with the retrieved data.
+		
+		https://api.mongodb.com/python/current/api/pymongo/collection.html#pymongo.collection.Collection.find_one
+		""""""
+		
+		if len(args) == 1 and not isinstance(args[0], Filter):
+			args = (getattr(cls, cls.__pk__) == args[0], )
+		
+		Doc, collection, query, options = cls._prepare_find(*args, **kw)
+		result = Doc.from_mongo(collection.find_one(query, **options))
+		
+		return result",valid
+q19803,d19803,1,doctype html parse python,"def parse(text, showToc=True):
+	""""""Returns HTML from MediaWiki markup""""""
+	p = Parser(show_toc=showToc)
+	return p.parse(text)",valid
+q19804,d19804,1,python full screen adjust to the screen,"def update_screen(self):
+        """"""Refresh the screen. You don't need to override this except to update only small portins of the screen.""""""
+        self.clock.tick(self.FPS)
+        pygame.display.update()",valid
+q19805,d19805,1,how to set default values in dict python,"def setDictDefaults (d, defaults):
+  """"""Sets all defaults for the given dictionary to those contained in a
+  second defaults dictionary.  This convenience method calls:
+
+    d.setdefault(key, value)
+
+  for each key and value in the given defaults dictionary.
+  """"""
+  for key, val in defaults.items():
+    d.setdefault(key, val)
+
+  return d",valid
+q19806,d19806,1,image segmentation kmeans python,"def region_from_segment(image, segment):
+    """"""given a segment (rectangle) and an image, returns it's corresponding subimage""""""
+    x, y, w, h = segment
+    return image[y:y + h, x:x + w]",valid
+q19807,d19807,1,test for empty python dictionary,"def _clean_dict(target_dict, whitelist=None):
+    """""" Convenience function that removes a dicts keys that have falsy values
+    """"""
+    assert isinstance(target_dict, dict)
+    return {
+        ustr(k).strip(): ustr(v).strip()
+        for k, v in target_dict.items()
+        if v not in (None, Ellipsis, [], (), """")
+        and (not whitelist or k in whitelist)
+    }",valid
+q19808,d19808,1,python logging rotating file handler by date,"def timed_rotating_file_handler(name, logname, filename, when='h',
+                                interval=1, backupCount=0,
+                                encoding=None, delay=False, utc=False):
+    """"""
+    A Bark logging handler logging output to a named file.  At
+    intervals specified by the 'when', the file will be rotated, under
+    control of 'backupCount'.
+
+    Similar to logging.handlers.TimedRotatingFileHandler.
+    """"""
+
+    return wrap_log_handler(logging.handlers.TimedRotatingFileHandler(
+        filename, when=when, interval=interval, backupCount=backupCount,
+        encoding=encoding, delay=delay, utc=utc))",valid
+q19809,d19809,1,python get type of values in a columns,"def _get_column_types(self, data):
+        """"""Get a list of the data types for each column in *data*.""""""
+        columns = list(zip_longest(*data))
+        return [self._get_column_type(column) for column in columns]",valid
+q19810,d19810,1,remove from index object in python,"def delete_index(self):
+        """"""
+        Delete the index, if it exists.
+        """"""
+        es = self._init_connection()
+        if es.indices.exists(index=self.index):
+            es.indices.delete(index=self.index)",valid
+q19811,d19811,1,plot linear regression python on existing plot,"def _linear_seaborn_(self, label=None, style=None, opts=None):
+        """"""
+        Returns a Seaborn linear regression plot
+        """"""
+        xticks, yticks = self._get_ticks(opts)
+        try:
+            fig = sns.lmplot(self.x, self.y, data=self.df)
+            fig = self._set_with_height(fig, opts)
+            return fig
+        except Exception as e:
+            self.err(e, self.linear_,
+                     ""Can not draw linear regression chart"")",valid
+q19812,d19812,1,python gzip decompress stream,"def load_streams(chunks):
+    """"""
+    Given a gzipped stream of data, yield streams of decompressed data.
+    """"""
+    chunks = peekable(chunks)
+    while chunks:
+        if six.PY3:
+            dc = zlib.decompressobj(wbits=zlib.MAX_WBITS | 16)
+        else:
+            dc = zlib.decompressobj(zlib.MAX_WBITS | 16)
+        yield load_stream(dc, chunks)
+        if dc.unused_data:
+            chunks = peekable(itertools.chain((dc.unused_data,), chunks))",valid
+q19813,d19813,1,python cut string by length,"def split_len(s, length):
+    """"""split string *s* into list of strings no longer than *length*""""""
+    return [s[i:i+length] for i in range(0, len(s), length)]",valid
+q19814,d19814,1,converter string to json python,"def json(body, charset='utf-8', **kwargs):
+    """"""Takes JSON formatted data, converting it into native Python objects""""""
+    return json_converter.loads(text(body, charset=charset))",valid
+q19815,d19815,1,python image margin padding,"def __call__(self, img):
+        """"""
+        Args:
+            img (PIL Image): Image to be padded.
+
+        Returns:
+            PIL Image: Padded image.
+        """"""
+        return F.pad(img, self.padding, self.fill, self.padding_mode)",valid
+q19816,d19816,1,remove item from series python,"def remove_series(self, series):
+        """"""Removes a :py:class:`.Series` from the chart.
+
+        :param Series series: The :py:class:`.Series` to remove.
+        :raises ValueError: if you try to remove the last\
+        :py:class:`.Series`.""""""
+
+        if len(self.all_series()) == 1:
+            raise ValueError(""Cannot remove last series from %s"" % str(self))
+        self._all_series.remove(series)
+        series._chart = None",valid
+q19817,d19817,1,check if address is valid python,"def is_valid_ipv6(ip_str):
+    """"""
+    Check the validity of an IPv6 address
+    """"""
+    try:
+        socket.inet_pton(socket.AF_INET6, ip_str)
+    except socket.error:
+        return False
+    return True",valid
+q19818,d19818,1,replace multiple things in a string python,"def multi_replace(instr, search_list=[], repl_list=None):
+    """"""
+    Does a string replace with a list of search and replacements
+
+    TODO: rename
+    """"""
+    repl_list = [''] * len(search_list) if repl_list is None else repl_list
+    for ser, repl in zip(search_list, repl_list):
+        instr = instr.replace(ser, repl)
+    return instr",valid
+q19819,d19819,1,python logging format brace bracket,"def format(self, record, *args, **kwargs):
+        """"""
+        Format a message in the log
+
+        Act like the normal format, but indent anything that is a
+        newline within the message.
+
+        """"""
+        return logging.Formatter.format(
+            self, record, *args, **kwargs).replace('\n', '\n' + ' ' * 8)",valid
+q19820,d19820,1,python strip new lines while reading file,"def get_stripped_file_lines(filename):
+    """"""
+    Return lines of a file with whitespace removed
+    """"""
+    try:
+        lines = open(filename).readlines()
+    except FileNotFoundError:
+        fatal(""Could not open file: {!r}"".format(filename))
+
+    return [line.strip() for line in lines]",valid
+q19821,d19821,1,how to determine the index of an object on a list python,"def find_geom(geom, geoms):
+    """"""
+    Returns the index of a geometry in a list of geometries avoiding
+    expensive equality checks of `in` operator.
+    """"""
+    for i, g in enumerate(geoms):
+        if g is geom:
+            return i",valid
+q19822,d19822,1,how to remove repeated numbers in a list in python,"def dedupe_list(seq):
+    """"""
+    Utility function to remove duplicates from a list
+    :param seq: The sequence (list) to deduplicate
+    :return: A list with original duplicates removed
+    """"""
+    seen = set()
+    return [x for x in seq if not (x in seen or seen.add(x))]",valid
+q19823,d19823,1,reversing a dictionary in python,"def inverted_dict(d):
+    """"""Return a dict with swapped keys and values
+
+    >>> inverted_dict({0: ('a', 'b'), 1: 'cd'}) == {'cd': 1, ('a', 'b'): 0}
+    True
+    """"""
+    return dict((force_hashable(v), k) for (k, v) in viewitems(dict(d)))",valid
+q19824,d19824,1,python disable output buffer,"def disable_stdout_buffering():
+    """"""This turns off stdout buffering so that outputs are immediately
+    materialized and log messages show up before the program exits""""""
+    stdout_orig = sys.stdout
+    sys.stdout = os.fdopen(sys.stdout.fileno(), 'w', 0)
+    # NOTE(brandyn): This removes the original stdout
+    return stdout_orig",valid
+q19825,d19825,1,python get an unique id,"def generate_unique_host_id():
+    """"""Generate a unique ID, that is somewhat guaranteed to be unique among all
+    instances running at the same time.""""""
+    host = ""."".join(reversed(socket.gethostname().split(""."")))
+    pid = os.getpid()
+    return ""%s.%d"" % (host, pid)",valid
+q19826,d19826,1,python logging create blank line,"def write(self, text):
+        """"""Write text. An additional attribute terminator with a value of
+           None is added to the logging record to indicate that StreamHandler
+           should not add a newline.""""""
+        self.logger.log(self.loglevel, text, extra={'terminator': None})",valid
+q19827,d19827,1,check specific header in python,"def required_header(header):
+    """"""Function that verify if the header parameter is a essential header
+
+    :param header:  A string represented a header
+    :returns:       A boolean value that represent if the header is required
+    """"""
+    if header in IGNORE_HEADERS:
+        return False
+
+    if header.startswith('HTTP_') or header == 'CONTENT_TYPE':
+        return True
+
+    return False",valid
+q19828,d19828,1,get common values in a dictionary python,"def compare(dicts):
+    """"""Compare by iteration""""""
+
+    common_members = {}
+    common_keys = reduce(lambda x, y: x & y, map(dict.keys, dicts))
+    for k in common_keys:
+        common_members[k] = list(
+            reduce(lambda x, y: x & y, [set(d[k]) for d in dicts]))
+
+    return common_members",valid
+q19829,d19829,1,python random permutation of a set,"def endless_permutations(N, random_state=None):
+    """"""
+    Generate an endless sequence of random integers from permutations of the
+    set [0, ..., N).
+
+    If we call this N times, we will sweep through the entire set without
+    replacement, on the (N+1)th call a new permutation will be created, etc.
+
+    Parameters
+    ----------
+    N: int
+        the length of the set
+    random_state: int or RandomState, optional
+        random seed
+
+    Yields
+    ------
+    int:
+        a random int from the set [0, ..., N)
+    """"""
+    generator = check_random_state(random_state)
+    while True:
+        batch_inds = generator.permutation(N)
+        for b in batch_inds:
+            yield b",valid
+q19830,d19830,1,unhasable type list in python to replace with a hashable list,"def dedupe_list(l):
+    """"""Remove duplicates from a list preserving the order.
+
+    We might be tempted to use the list(set(l)) idiom, but it doesn't preserve
+    the order, which hinders testability and does not work for lists with
+    unhashable elements.
+    """"""
+    result = []
+
+    for el in l:
+        if el not in result:
+            result.append(el)
+
+    return result",valid
+q19831,d19831,1,python get variable by name locals globals,"def getvariable(name):
+    """"""Get the value of a local variable somewhere in the call stack.""""""
+    import inspect
+    fr = inspect.currentframe()
+    try:
+        while fr:
+            fr = fr.f_back
+            vars = fr.f_locals
+            if name in vars:
+                return vars[name]
+    except:
+        pass
+    return None",valid
+q19832,d19832,1,python split string ever n characters,"def _split_str(s, n):
+    """"""
+    split string into list of strings by specified number.
+    """"""
+    length = len(s)
+    return [s[i:i + n] for i in range(0, length, n)]",valid
+q19833,d19833,1,python logging set verbosity,"def set_verbosity(verbosity):
+        """"""Banana banana
+        """"""
+        Logger._verbosity = min(max(0, WARNING - verbosity), 2)
+        debug(""Verbosity set to %d"" % (WARNING - Logger._verbosity), 'logging')",valid
+q19834,d19834,1,set a pixel python,"def setPixel(self, x, y, color):
+        """"""Set the pixel at (x,y) to the integers in sequence 'color'.""""""
+        return _fitz.Pixmap_setPixel(self, x, y, color)",valid
+q19835,d19835,1,discover file extension python,"def _get_compiled_ext():
+    """"""Official way to get the extension of compiled files (.pyc or .pyo)""""""
+    for ext, mode, typ in imp.get_suffixes():
+        if typ == imp.PY_COMPILED:
+            return ext",valid
+q19836,d19836,1,python draw line in control,"def hline(self, x, y, width, color):
+        """"""Draw a horizontal line up to a given length.""""""
+        self.rect(x, y, width, 1, color, fill=True)",valid
+q19837,d19837,1,python check if a valid date,"def valid_date(x: str) -> bool:
+    """"""
+    Retrun ``True`` if ``x`` is a valid YYYYMMDD date;
+    otherwise return ``False``.
+    """"""
+    try:
+        if x != dt.datetime.strptime(x, DATE_FORMAT).strftime(DATE_FORMAT):
+            raise ValueError
+        return True
+    except ValueError:
+        return False",valid
+q19838,d19838,1,delete spaces and non number terms from a string python,"def detokenize(s):
+    """""" Detokenize a string by removing spaces before punctuation.""""""
+    print(s)
+    s = re.sub(""\s+([;:,\.\?!])"", ""\\1"", s)
+    s = re.sub(""\s+(n't)"", ""\\1"", s)
+    return s",valid
+q19839,d19839,1,"python django foreach list to str with ,","def commajoin_as_strings(iterable):
+    """""" Join the given iterable with ',' """"""
+    return _(u',').join((six.text_type(i) for i in iterable))",valid
+q19840,d19840,1,python django postgres flow,"def install_postgres(user=None, dbname=None, password=None):
+    """"""Install Postgres on remote""""""
+    execute(pydiploy.django.install_postgres_server,
+            user=user, dbname=dbname, password=password)",valid
+q19841,d19841,1,how to filter an image using a mask in python,"def filter_greys_using_image(image, target):
+    """"""Filter out any values in target not in image
+
+    :param image: image containing values to appear in filtered image
+    :param target: the image to filter
+    :rtype: 2d  :class:`numpy.ndarray` containing only value in image
+        and with the same dimensions as target
+
+    """"""
+    maskbase = numpy.array(range(256), dtype=numpy.uint8)
+    mask = numpy.where(numpy.in1d(maskbase, numpy.unique(image)), maskbase, 0)
+    return mask[target]",valid
+q19842,d19842,1,python longest consecutive ones group,"def longest_run_1d(arr):
+    """"""Return the length of the longest consecutive run of identical values.
+
+    Parameters
+    ----------
+    arr : bool array
+      Input array
+
+    Returns
+    -------
+    int
+      Length of longest run.
+    """"""
+    v, rl = rle_1d(arr)[:2]
+    return np.where(v, rl, 0).max()",valid
+q19843,d19843,1,python parsing yaml file,"def load_yaml(yaml_file: str) -> Any:
+    """"""
+    Load YAML from file.
+
+    :param yaml_file: path to YAML file
+    :return: content of the YAML as dict/list
+    """"""
+    with open(yaml_file, 'r') as file:
+        return ruamel.yaml.load(file, ruamel.yaml.RoundTripLoader)",valid
+q19844,d19844,1,python get list of methods on object,"def get_methods(*objs):
+    """""" Return the names of all callable attributes of an object""""""
+    return set(
+        attr
+        for obj in objs
+        for attr in dir(obj)
+        if not attr.startswith('_') and callable(getattr(obj, attr))
+    )",valid
+q19845,d19845,1,how to covert a string column to a float in python,"def comma_converter(float_string):
+    """"""Convert numbers to floats whether the decimal point is '.' or ','""""""
+    trans_table = maketrans(b',', b'.')
+    return float(float_string.translate(trans_table))",valid
+q19846,d19846,1,printing data type off all columns in data frame in python,"def dtypes(self):
+        """"""Returns all column names and their data types as a list.
+
+        >>> df.dtypes
+        [('age', 'int'), ('name', 'string')]
+        """"""
+        return [(str(f.name), f.dataType.simpleString()) for f in self.schema.fields]",valid
+q19847,d19847,1,multiply matrix with different constant in python,"def __rmatmul__(self, other):
+        """"""
+        Matrix multiplication using binary `@` operator in Python>=3.5.
+        """"""
+        return self.T.dot(np.transpose(other)).T",valid
+q19848,d19848,1,permutations in python with three arguements,"def product(*args, **kwargs):
+    """""" Yields all permutations with replacement:
+        list(product(""cat"", repeat=2)) => 
+        [(""c"", ""c""), 
+         (""c"", ""a""), 
+         (""c"", ""t""), 
+         (""a"", ""c""), 
+         (""a"", ""a""), 
+         (""a"", ""t""), 
+         (""t"", ""c""), 
+         (""t"", ""a""), 
+         (""t"", ""t"")]
+    """"""
+    p = [[]]
+    for iterable in map(tuple, args) * kwargs.get(""repeat"", 1):
+        p = [x + [y] for x in p for y in iterable]
+    for p in p:
+        yield tuple(p)",valid
+q19849,d19849,1,type not equal to string python,"def validate_string(option, value):
+    """"""Validates that 'value' is an instance of `basestring` for Python 2
+    or `str` for Python 3.
+    """"""
+    if isinstance(value, string_type):
+        return value
+    raise TypeError(""Wrong type for %s, value must be ""
+                    ""an instance of %s"" % (option, string_type.__name__))",valid
+q19850,d19850,1,how to modify print function in python,"def _show(self, message, indent=0, enable_verbose=True):  # pragma: no cover
+        """"""Message printer.
+        """"""
+        if enable_verbose:
+            print(""    "" * indent + message)",valid
+q19851,d19851,1,using dot file with python graphviz,"def cmd_dot(conf: Config):
+    """"""Print out a neat targets dependency tree based on requested targets.
+
+    Use graphviz to render the dot file, e.g.:
+
+    > ybt dot :foo :bar | dot -Tpng -o graph.png
+    """"""
+    build_context = BuildContext(conf)
+    populate_targets_graph(build_context, conf)
+    if conf.output_dot_file is None:
+        write_dot(build_context, conf, sys.stdout)
+    else:
+        with open(conf.output_dot_file, 'w') as out_file:
+            write_dot(build_context, conf, out_file)",valid
+q19852,d19852,1,python lamba filter with or,"def BROADCAST_FILTER_NOT(func):
+        """"""
+        Composes the passed filters into an and-joined filter.
+        """"""
+        return lambda u, command, *args, **kwargs: not func(u, command, *args, **kwargs)",valid
+q19853,d19853,1,check index mongod python,"def ensure_index(self, key, unique=False):
+        """"""Wrapper for pymongo.Collection.ensure_index
+        """"""
+        return self.collection.ensure_index(key, unique=unique)",valid
+q19854,d19854,1,how to load data from url with python,"def get(url):
+    """"""Recieving the JSON file from uulm""""""
+    response = urllib.request.urlopen(url)
+    data = response.read()
+    data = data.decode(""utf-8"")
+    data = json.loads(data)
+    return data",valid
+q19855,d19855,1,python check if field exists in sql table,"def column_exists(cr, table, column):
+    """""" Check whether a certain column exists """"""
+    cr.execute(
+        'SELECT count(attname) FROM pg_attribute '
+        'WHERE attrelid = '
+        '( SELECT oid FROM pg_class WHERE relname = %s ) '
+        'AND attname = %s',
+        (table, column))
+    return cr.fetchone()[0] == 1",valid
+q19856,d19856,1,matplotlib python remove ticks,"def clear_matplotlib_ticks(self, axis=""both""):
+        """"""Clears the default matplotlib ticks.""""""
+        ax = self.get_axes()
+        plotting.clear_matplotlib_ticks(ax=ax, axis=axis)",valid
+q19857,d19857,1,using aparser from python shell,"def build_parser():
+    """"""Build argument parsers.""""""
+
+    parser = argparse.ArgumentParser(""Release packages to pypi"")
+    parser.add_argument('--check', '-c', action=""store_true"", help=""Do a dry run without uploading"")
+    parser.add_argument('component', help=""The component to release as component-version"")
+    return parser",valid
+q19858,d19858,1,python how to retrieve an anchor tag,"def get_anchor_href(markup):
+    """"""
+    Given HTML markup, return a list of hrefs for each anchor tag.
+    """"""
+    soup = BeautifulSoup(markup, 'lxml')
+    return ['%s' % link.get('href') for link in soup.find_all('a')]",valid
+q19859,d19859,1,python decode and print base64 string,"def toBase64(s):
+    """"""Represent string / bytes s as base64, omitting newlines""""""
+    if isinstance(s, str):
+        s = s.encode(""utf-8"")
+    return binascii.b2a_base64(s)[:-1]",valid
+q19860,d19860,1,python 2to 3 script,"def command_py2to3(args):
+    """"""
+    Apply '2to3' tool (Python2 to Python3 conversion tool) to Python sources.
+    """"""
+    from lib2to3.main import main
+    sys.exit(main(""lib2to3.fixes"", args=args.sources))",valid
+q19861,d19861,1,adding noise to images python,"def shot_noise(x, severity=1):
+  """"""Shot noise corruption to images.
+
+  Args:
+    x: numpy array, uncorrupted image, assumed to have uint8 pixel in [0,255].
+    severity: integer, severity of corruption.
+
+  Returns:
+    numpy array, image with uint8 pixels in [0,255]. Added shot noise.
+  """"""
+  c = [60, 25, 12, 5, 3][severity - 1]
+  x = np.array(x) / 255.
+  x_clip = np.clip(np.random.poisson(x * c) / float(c), 0, 1) * 255
+  return around_and_astype(x_clip)",valid
+q19862,d19862,1,sum results of a query python sqlalchemy,"def get_count(self, query):
+        """"""
+        Returns a number of query results. This is faster than .count() on the query
+        """"""
+        count_q = query.statement.with_only_columns(
+            [func.count()]).order_by(None)
+        count = query.session.execute(count_q).scalar()
+        return count",valid
+q19863,d19863,1,python default value if null,"def safe_int(val, default=None):
+    """"""
+    Returns int() of val if val is not convertable to int use default
+    instead
+
+    :param val:
+    :param default:
+    """"""
+
+    try:
+        val = int(val)
+    except (ValueError, TypeError):
+        val = default
+
+    return val",valid
+q19864,d19864,1,first few lines of a file python print,"def head(filename, n=10):
+    """""" prints the top `n` lines of a file """"""
+    with freader(filename) as fr:
+        for _ in range(n):
+            print(fr.readline().strip())",valid
+q19865,d19865,1,how do i tell something to print 6 lines in the paragraph in python,"def erase_lines(n=1):
+    """""" Erases n lines from the screen and moves the cursor up to follow
+    """"""
+    for _ in range(n):
+        print(codes.cursor[""up""], end="""")
+        print(codes.cursor[""eol""], end="""")",valid
+q19866,d19866,1,3 dimension convolution of cnn with python numpy,"def conv1x1(in_planes, out_planes, stride=1):
+    """"""1x1 convolution""""""
+    return nn.Conv2d(in_planes, out_planes, kernel_size=1, stride=stride, bias=False)",valid
+q19867,d19867,1,using mask in images python,"def inpaint(self):
+        """""" Replace masked-out elements in an array using an iterative image inpainting algorithm. """"""
+
+        import inpaint
+        filled = inpaint.replace_nans(np.ma.filled(self.raster_data, np.NAN).astype(np.float32), 3, 0.01, 2)
+        self.raster_data = np.ma.masked_invalid(filled)",valid
+q19868,d19868,1,python flatten dict items,"def flatten_multidict(multidict):
+    """"""Return flattened dictionary from ``MultiDict``.""""""
+    return dict([(key, value if len(value) > 1 else value[0])
+                 for (key, value) in multidict.iterlists()])",valid
+q19869,d19869,1,incorrect header check python,"def required_header(header):
+    """"""Function that verify if the header parameter is a essential header
+
+    :param header:  A string represented a header
+    :returns:       A boolean value that represent if the header is required
+    """"""
+    if header in IGNORE_HEADERS:
+        return False
+
+    if header.startswith('HTTP_') or header == 'CONTENT_TYPE':
+        return True
+
+    return False",valid
+q19870,d19870,1,how to get domain from url netloc python,"def url_host(url: str) -> str:
+    """"""
+    Parses hostname from URL.
+    :param url: URL
+    :return: hostname
+    """"""
+    from urllib.parse import urlparse
+    res = urlparse(url)
+    return res.netloc.split(':')[0] if res.netloc else ''",valid
+q19871,d19871,1,how to add noise to an image using python,"def shot_noise(x, severity=1):
+  """"""Shot noise corruption to images.
+
+  Args:
+    x: numpy array, uncorrupted image, assumed to have uint8 pixel in [0,255].
+    severity: integer, severity of corruption.
+
+  Returns:
+    numpy array, image with uint8 pixels in [0,255]. Added shot noise.
+  """"""
+  c = [60, 25, 12, 5, 3][severity - 1]
+  x = np.array(x) / 255.
+  x_clip = np.clip(np.random.poisson(x * c) / float(c), 0, 1) * 255
+  return around_and_astype(x_clip)",valid
+q19872,d19872,1,python csv read numpy array,"def csv_to_numpy(string_like, dtype=None):  # type: (str) -> np.array
+    """"""Convert a CSV object to a numpy array.
+
+    Args:
+        string_like (str): CSV string.
+        dtype (dtype, optional):  Data type of the resulting array. If None, the dtypes will be determined by the
+                                        contents of each column, individually. This argument can only be used to
+                                        'upcast' the array.  For downcasting, use the .astype(t) method.
+    Returns:
+        (np.array): numpy array
+    """"""
+    stream = StringIO(string_like)
+    return np.genfromtxt(stream, dtype=dtype, delimiter=',')",valid
+q19873,d19873,1,implement a tree python,"def debugTreePrint(node,pfx=""->""):
+  """"""Purely a debugging aid: Ascii-art picture of a tree descended from node""""""
+  print pfx,node.item
+  for c in node.children:
+    debugTreePrint(c,""  ""+pfx)",valid
+q19874,d19874,1,print attributes of object in python,"def _repr(obj):
+    """"""Show the received object as precise as possible.""""""
+    vals = "", "".join(""{}={!r}"".format(
+        name, getattr(obj, name)) for name in obj._attribs)
+    if vals:
+        t = ""{}(name={}, {})"".format(obj.__class__.__name__, obj.name, vals)
+    else:
+        t = ""{}(name={})"".format(obj.__class__.__name__, obj.name)
+    return t",valid
+q19875,d19875,1,vs code python default indentation,"def dumped(text, level, indent=2):
+    """"""Put curly brackets round an indented text""""""
+    return indented(""{\n%s\n}"" % indented(text, level + 1, indent) or ""None"", level, indent) + ""\n""",valid
+q19876,d19876,1,python word similarity sementic,"def basic_word_sim(word1, word2):
+    """"""
+    Simple measure of similarity: Number of letters in common / max length
+    """"""
+    return sum([1 for c in word1 if c in word2]) / max(len(word1), len(word2))",valid
+q19877,d19877,1,python read json iterate,"def json_iter (path):
+    """"""
+    iterator for JSON-per-line in a file pattern
+    """"""
+    with open(path, 'r') as f:
+        for line in f.readlines():
+            yield json.loads(line)",valid
+q19878,d19878,1,python subplot not able to set xticklabels,"def show_xticklabels(self, row, column):
+        """"""Show the x-axis tick labels for a subplot.
+
+        :param row,column: specify the subplot.
+
+        """"""
+        subplot = self.get_subplot_at(row, column)
+        subplot.show_xticklabels()",valid
+q19879,d19879,1,how to read an image file into python using its path,"def load_image(fname):
+    """""" read an image from file - PIL doesnt close nicely """"""
+    with open(fname, ""rb"") as f:
+        i = Image.open(fname)
+        #i.load()
+        return i",valid
+q19880,d19880,1,argparse python add subparser to subparser,"def set_subparsers_args(self, *args, **kwargs):
+        """"""
+        Sets args and kwargs that are passed when creating a subparsers group
+        in an argparse.ArgumentParser i.e. when calling
+        argparser.ArgumentParser.add_subparsers
+        """"""
+        self.subparsers_args = args
+        self.subparsers_kwargs = kwargs",valid
+q19881,d19881,1,remove white spaces from string in python,"def strip_spaces(s):
+    """""" Strip excess spaces from a string """"""
+    return u"" "".join([c for c in s.split(u' ') if c])",valid
+q19882,d19882,1,python utc time to local time,"def datetime_local_to_utc(local):
+    """"""
+    Simple function to convert naive :std:`datetime.datetime` object containing
+    local time to a naive :std:`datetime.datetime` object with UTC time.
+    """"""
+    timestamp = time.mktime(local.timetuple())
+    return datetime.datetime.utcfromtimestamp(timestamp)",valid
+q19883,d19883,1,python check for files edited within time,"def has_changed (filename):
+    """"""Check if filename has changed since the last check. If this
+    is the first check, assume the file is changed.""""""
+    key = os.path.abspath(filename)
+    mtime = get_mtime(key)
+    if key not in _mtime_cache:
+        _mtime_cache[key] = mtime
+        return True
+    return mtime > _mtime_cache[key]",valid
+q19884,d19884,1,python pprint a long string,"def _short_repr(obj):
+  """"""Helper function returns a truncated repr() of an object.""""""
+  stringified = pprint.saferepr(obj)
+  if len(stringified) > 200:
+    return '%s... (%d bytes)' % (stringified[:200], len(stringified))
+  return stringified",valid
+q19885,d19885,1,close window python gui,"def closing_plugin(self, cancelable=False):
+        """"""Perform actions before parent main window is closed""""""
+        self.dialog_manager.close_all()
+        self.shell.exit_interpreter()
+        return True",valid
+q19886,d19886,1,python read file json with,"def open_json(file_name):
+    """"""
+    returns json contents as string
+    """"""
+    with open(file_name, ""r"") as json_data:
+        data = json.load(json_data)
+        return data",valid
+q19887,d19887,1,how to load and execute a sql file in python,"def _get_sql(filename):
+    """"""Returns the contents of the sql file from the given ``filename``.""""""
+    with open(os.path.join(SQL_DIR, filename), 'r') as f:
+        return f.read()",valid
+q19888,d19888,1,iterate over file names in directory python,"def directory_files(path):
+    """"""Yield directory file names.""""""
+
+    for entry in os.scandir(path):
+        if not entry.name.startswith('.') and entry.is_file():
+            yield entry.name",valid
+q19889,d19889,1,how to sort the columns in python in data frame,"def sort_data(data, cols):
+    """"""Sort `data` rows and order columns""""""
+    return data.sort_values(cols)[cols + ['value']].reset_index(drop=True)",valid
+q19890,d19890,1,opencv resize keep ratio python,"def scale_min(im, targ, interpolation=cv2.INTER_AREA):
+    """""" Scale the image so that the smallest axis is of size targ.
+
+    Arguments:
+        im (array): image
+        targ (int): target size
+    """"""
+    r,c,*_ = im.shape
+    ratio = targ/min(r,c)
+    sz = (scale_to(c, ratio, targ), scale_to(r, ratio, targ))
+    return cv2.resize(im, sz, interpolation=interpolation)",valid
+q19891,d19891,1,how to concatenate output in same file python,"def build_output(self, fout):
+        """"""Squash self.out into string.
+
+        Join every line in self.out with a new line and write the
+        result to the output file.
+        """"""
+        fout.write('\n'.join([s for s in self.out]))",valid
+q19892,d19892,1,check file size in python,"def get_file_size(filename):
+    """"""
+    Get the file size of a given file
+
+    :param filename: string: pathname of a file
+    :return: human readable filesize
+    """"""
+    if os.path.isfile(filename):
+        return convert_size(os.path.getsize(filename))
+    return None",valid
+q19893,d19893,1,cast timestamp datatype python,"def timestamp_to_datetime(timestamp):
+    """"""Convert an ARF timestamp to a datetime.datetime object (naive local time)""""""
+    from datetime import datetime, timedelta
+    obj = datetime.fromtimestamp(timestamp[0])
+    return obj + timedelta(microseconds=int(timestamp[1]))",valid
+q19894,d19894,1,"python setcurrentindex qcombobox changing the index, but not the value","def _updateItemComboBoxIndex(self, item, column, num):
+        """"""Callback for comboboxes: notifies us that a combobox for the given item and column has changed""""""
+        item._combobox_current_index[column] = num
+        item._combobox_current_value[column] = item._combobox_option_list[column][num][0]",valid
+q19895,d19895,1,python enum not json serializable,"def dict_to_enum_fn(d: Dict[str, Any], enum_class: Type[Enum]) -> Enum:
+    """"""
+    Converts an ``dict`` to a ``Enum``.
+    """"""
+    return enum_class[d['name']]",valid
+q19896,d19896,1,python how to check if method is overload,"def _is_override(meta, method):
+        """"""Checks whether given class or instance method has been marked
+        with the ``@override`` decorator.
+        """"""
+        from taipan.objective.modifiers import _OverriddenMethod
+        return isinstance(method, _OverriddenMethod)",valid
+q19897,d19897,1,python iterate through queryset,"def _unordered_iterator(self):
+        """"""
+        Return the value of each QuerySet, but also add the '#' property to each
+        return item.
+        """"""
+        for i, qs in zip(self._queryset_idxs, self._querysets):
+            for item in qs:
+                setattr(item, '#', i)
+                yield item",valid
+q19898,d19898,1,how to create a char array in python ctypes,"def cfloat64_array_to_numpy(cptr, length):
+    """"""Convert a ctypes double pointer array to a numpy array.""""""
+    if isinstance(cptr, ctypes.POINTER(ctypes.c_double)):
+        return np.fromiter(cptr, dtype=np.float64, count=length)
+    else:
+        raise RuntimeError('Expected double pointer')",valid
+q19899,d19899,1,python get last occurrence in string,"def find_first_in_list(txt: str, str_list: [str]) -> int:  # type: ignore
+    """"""
+    Returns the index of the earliest occurence of an item from a list in a string
+
+    Ex: find_first_in_list('foobar', ['bar', 'fin']) -> 3
+    """"""
+    start = len(txt) + 1
+    for item in str_list:
+        if start > txt.find(item) > -1:
+            start = txt.find(item)
+    return start if len(txt) + 1 > start > -1 else -1",valid
+q19900,d19900,1,how to round a float to an int in python,"def intround(value):
+    """"""Given a float returns a rounded int. Should give the same result on
+    both Py2/3
+    """"""
+
+    return int(decimal.Decimal.from_float(
+        value).to_integral_value(decimal.ROUND_HALF_EVEN))",valid
+q19901,d19901,1,get mouse coordinates python,"def mouse_get_pos():
+    """"""
+
+    :return:
+    """"""
+    p = POINT()
+    AUTO_IT.AU3_MouseGetPos(ctypes.byref(p))
+    return p.x, p.y",valid
+q19902,d19902,1,how to delete python paths,"def delete_all_eggs(self):
+        """""" delete all the eggs in the directory specified """"""
+        path_to_delete = os.path.join(self.egg_directory, ""lib"", ""python"")
+        if os.path.exists(path_to_delete):
+            shutil.rmtree(path_to_delete)",valid
+q19903,d19903,1,python every time take n items from list using yield,"def split_every(n, iterable):
+    """"""Returns a generator that spits an iteratable into n-sized chunks. The last chunk may have
+    less than n elements.
+
+    See http://stackoverflow.com/a/22919323/503377.""""""
+    items = iter(iterable)
+    return itertools.takewhile(bool, (list(itertools.islice(items, n)) for _ in itertools.count()))",valid
+q19904,d19904,1,python method objects by name,"def FindMethodByName(self, name):
+    """"""Searches for the specified method, and returns its descriptor.""""""
+    for method in self.methods:
+      if name == method.name:
+        return method
+    return None",valid
+q19905,d19905,1,python split strings into list of lines,"def split_multiline(value):
+    """"""Split a multiline string into a list, excluding blank lines.""""""
+    return [element for element in (line.strip() for line in value.split('\n'))
+            if element]",valid
+q19906,d19906,1,python index for first column name,"def _get_col_index(name):
+    """"""Convert column name to index.""""""
+
+    index = string.ascii_uppercase.index
+    col = 0
+    for c in name.upper():
+        col = col * 26 + index(c) + 1
+    return col",valid
+q19907,d19907,1,python memoryview to structure,"def memory_read(self, start_position: int, size: int) -> memoryview:
+        """"""
+        Read and return a view of ``size`` bytes from memory starting at ``start_position``.
+        """"""
+        return self._memory.read(start_position, size)",valid
+q19908,d19908,1,how do i clear python cache,"def purge_cache(self, object_type):
+        """""" Purge the named cache of all values. If no cache exists for object_type, nothing is done """"""
+        if object_type in self.mapping:
+            cache = self.mapping[object_type]
+            log.debug(""Purging [{}] cache of {} values."".format(object_type, len(cache)))
+            cache.purge()",valid
+q19909,d19909,1,creating a leap year function in python returning true or false,"def _is_leap_year(year):
+    """"""Determine if a year is leap year.
+
+    Parameters
+    ----------
+    year : numeric
+
+    Returns
+    -------
+    isleap : array of bools
+    """"""
+    isleap = ((np.mod(year, 4) == 0) &
+              ((np.mod(year, 100) != 0) | (np.mod(year, 400) == 0)))
+    return isleap",valid
+q19910,d19910,1,python automate entering of credentials,"def get_login_credentials(args):
+  """"""
+    Gets the login credentials from the user, if not specified while invoking
+    the script.
+    @param args: arguments provided to the script.
+    """"""
+  if not args.username:
+    args.username = raw_input(""Enter Username: "")
+  if not args.password:
+    args.password = getpass.getpass(""Enter Password: "")",valid
+q19911,d19911,1,python if list of items is in line,"def isin(elems, line):
+    """"""Check if an element from a list is in a string.
+
+    :type elems: list
+    :type line: str
+
+    """"""
+    found = False
+    for e in elems:
+        if e in line.lower():
+            found = True
+            break
+    return found",valid
+q19912,d19912,1,python how to multiply matrix,"def __rmatmul__(self, other):
+        """"""
+        Matrix multiplication using binary `@` operator in Python>=3.5.
+        """"""
+        return self.T.dot(np.transpose(other)).T",valid
+q19913,d19913,1,turn string to a list in python,"def _str_to_list(value, separator):
+    """"""Convert a string to a list with sanitization.""""""
+    value_list = [item.strip() for item in value.split(separator)]
+    value_list_sanitized = builtins.list(filter(None, value_list))
+    if len(value_list_sanitized) > 0:
+        return value_list_sanitized
+    else:
+        raise ValueError('Invalid list variable.')",valid
+q19914,d19914,1,graph corresponding to the adjacency matrix python,"def get_adjacent_matrix(self):
+        """"""Get adjacency matrix.
+
+        Returns:
+            :param adj: adjacency matrix
+            :type adj: np.ndarray
+        """"""
+        edges = self.edges
+        num_edges = len(edges) + 1
+        adj = np.zeros([num_edges, num_edges])
+
+        for k in range(num_edges - 1):
+            adj[edges[k].L, edges[k].R] = 1
+            adj[edges[k].R, edges[k].L] = 1
+
+        return adj",valid
+q19915,d19915,1,python most frequent element multidimension,"def _gcd_array(X):
+    """"""
+    Return the largest real value h such that all elements in x are integer
+    multiples of h.
+    """"""
+    greatest_common_divisor = 0.0
+    for x in X:
+        greatest_common_divisor = _gcd(greatest_common_divisor, x)
+
+    return greatest_common_divisor",valid
+q19916,d19916,1,how to move a row up in python,"def move_up(lines=1, file=sys.stdout):
+    """""" Move the cursor up a number of lines.
+
+        Esc[ValueA:
+        Moves the cursor up by the specified number of lines without changing
+        columns. If the cursor is already on the top line, ANSI.SYS ignores
+        this sequence.
+    """"""
+    move.up(lines).write(file=file)",valid
+q19917,d19917,1,capture output of python pprint into a file,"def py(self, output):
+        """"""Output data as a nicely-formatted python data structure""""""
+        import pprint
+        pprint.pprint(output, stream=self.outfile)",valid
+q19918,d19918,1,custom json serialize python tuple,"def to_json(value, **kwargs):
+        """"""Return a copy of the tuple as a list
+
+        If the tuple contains HasProperties instances, they are serialized.
+        """"""
+        serial_list = [
+            val.serialize(**kwargs) if isinstance(val, HasProperties)
+            else val for val in value
+        ]
+        return serial_list",valid
+q19919,d19919,1,how to code tables in python using latex,"def get_latex_table(self, parameters=None, transpose=False, caption=None,
+                        label=""tab:model_params"", hlines=True, blank_fill=""--""):  # pragma: no cover
+        """""" Generates a LaTeX table from parameter summaries.
+
+        Parameters
+        ----------
+        parameters : list[str], optional
+            A list of what parameters to include in the table. By default, includes all parameters
+        transpose : bool, optional
+            Defaults to False, which gives each column as a parameter, each chain (framework)
+            as a row. You can swap it so that you have a parameter each row and a framework
+            each column by setting this to True
+        caption : str, optional
+            If you want to generate a caption for the table through Python, use this.
+            Defaults to an empty string
+        label : str, optional
+            If you want to generate a label for the table through Python, use this.
+            Defaults to an empty string
+        hlines : bool, optional
+            Inserts ``\\hline`` before and after the header, and at the end of table.
+        blank_fill : str, optional
+            If a framework does not have a particular parameter, will fill that cell of
+            the table with this string.
+
+        Returns
+        -------
+        str
+            the LaTeX table.
+        """"""
+        if parameters is None:
+            parameters = self.parent._all_parameters
+        for p in parameters:
+            assert isinstance(p, str), \
+                ""Generating a LaTeX table requires all parameters have labels""
+        num_parameters = len(parameters)
+        num_chains = len(self.parent.chains)
+        fit_values = self.get_summary(squeeze=False)
+        if label is None:
+            label = """"
+        if caption is None:
+            caption = """"
+
+        end_text = "" \\\\ \n""
+        if transpose:
+            column_text = ""c"" * (num_chains + 1)
+        else:
+            column_text = ""c"" * (num_parameters + 1)
+
+        center_text = """"
+        hline_text = ""\\hline\n""
+        if hlines:
+            center_text += hline_text + ""\t\t""
+        if transpose:
+            center_text += "" & "".join([""Parameter""] + [c.name for c in self.parent.chains]) + end_text
+            if hlines:
+                center_text += ""\t\t"" + hline_text
+            for p in parameters:
+                arr = [""\t\t"" + p]
+                for chain_res in fit_values:
+                    if p in chain_res:
+                        arr.append(self.get_parameter_text(*chain_res[p], wrap=True))
+                    else:
+                        arr.append(blank_fill)
+                center_text += "" & "".join(arr) + end_text
+        else:
+            center_text += "" & "".join([""Model""] + parameters) + end_text
+            if hlines:
+                center_text += ""\t\t"" + hline_text
+            for name, chain_res in zip([c.name for c in self.parent.chains], fit_values):
+                arr = [""\t\t"" + name]
+                for p in parameters:
+                    if p in chain_res:
+                        arr.append(self.get_parameter_text(*chain_res[p], wrap=True))
+                    else:
+                        arr.append(blank_fill)
+                center_text += "" & "".join(arr) + end_text
+        if hlines:
+            center_text += ""\t\t"" + hline_text
+        final_text = get_latex_table_frame(caption, label) % (column_text, center_text)
+
+        return final_text",valid
+q19920,d19920,1,python how to show help,"def _help():
+    """""" Display both SQLAlchemy and Python help statements """"""
+
+    statement = '%s%s' % (shelp, phelp % ', '.join(cntx_.keys()))
+    print statement.strip()",valid
+q19921,d19921,1,max heap insert python,"def heappush_max(heap, item):
+    """"""Push item onto heap, maintaining the heap invariant.""""""
+    heap.append(item)
+    _siftdown_max(heap, 0, len(heap) - 1)",valid
+q19922,d19922,1,how to check for duplicate characters in a python string,"def first_unique_char(s):
+    """"""
+    :type s: str
+    :rtype: int
+    """"""
+    if (len(s) == 1):
+        return 0
+    ban = []
+    for i in range(len(s)):
+        if all(s[i] != s[k] for k in range(i + 1, len(s))) == True and s[i] not in ban:
+            return i
+        else:
+            ban.append(s[i])
+    return -1",valid
+q19923,d19923,1,how to correct socket not define error in python,"def pick_unused_port(self):
+    """""" Pick an unused port. There is a slight chance that this wont work. """"""
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.bind(('127.0.0.1', 0))
+    _, port = s.getsockname()
+    s.close()
+    return port",valid
+q19924,d19924,1,python draft4validator validate schema,"def validate(self):
+        """"""Validate the configuration file.""""""
+        validator = Draft4Validator(self.SCHEMA)
+        if not validator.is_valid(self.config):
+            for err in validator.iter_errors(self.config):
+                LOGGER.error(str(err.message))
+            validator.validate(self.config)",valid
+q19925,d19925,1,get number of rows in output of sql query in python,"def count_rows(self, table, cols='*'):
+        """"""Get the number of rows in a particular table.""""""
+        query = 'SELECT COUNT({0}) FROM {1}'.format(join_cols(cols), wrap(table))
+        result = self.fetch(query)
+        return result if result is not None else 0",valid
+q19926,d19926,1,add index support objects python,"def to_index(self, index_type, index_name, includes=None):
+        """""" Create an index field from this field """"""
+        return IndexField(self.name, self.data_type, index_type, index_name, includes)",valid
+q19927,d19927,1,make python tuple from list of strings,"def _parse_tuple_string(argument):
+        """""" Return a tuple from parsing 'a,b,c,d' -> (a,b,c,d) """"""
+        if isinstance(argument, str):
+            return tuple(int(p.strip()) for p in argument.split(','))
+        return argument",valid
+q19928,d19928,1,how to create a variable containing multiple figures python,"def strip_figures(figure):
+	""""""
+	Strips a figure into multiple figures with a trace on each of them
+
+	Parameters:
+	-----------
+		figure : Figure
+			Plotly Figure
+	""""""
+	fig=[]
+	for trace in figure['data']:
+		fig.append(dict(data=[trace],layout=figure['layout']))
+	return fig",valid
+q19929,d19929,1,python validate url invalid characters,"def url_syntax_check(url):  # pragma: no cover
+    """"""
+    Check the syntax of the given URL.
+
+    :param url: The URL to check the syntax for.
+    :type url: str
+
+    :return: The syntax validity.
+    :rtype: bool
+
+    .. warning::
+        If an empty or a non-string :code:`url` is given, we return :code:`None`.
+    """"""
+
+    if url and isinstance(url, str):
+        # The given URL is not empty nor None.
+        # and
+        # * The given URL is a string.
+
+        # We silently load the configuration.
+        load_config(True)
+
+        return Check(url).is_url_valid()
+
+    # We return None, there is nothing to check.
+    return None",valid
+q19930,d19930,1,python compare float of number to integer,"def _check_for_int(x):
+    """"""
+    This is a compatibility function that takes a C{float} and converts it to an
+    C{int} if the values are equal.
+    """"""
+    try:
+        y = int(x)
+    except (OverflowError, ValueError):
+        pass
+    else:
+        # There is no way in AMF0 to distinguish between integers and floats
+        if x == x and y == x:
+            return y
+
+    return x",valid
+q19931,d19931,1,python pdb see stack,"def set_trace():
+    """"""Start a Pdb instance at the calling frame, with stdout routed to sys.__stdout__.""""""
+    # https://github.com/nose-devs/nose/blob/master/nose/tools/nontrivial.py
+    pdb.Pdb(stdout=sys.__stdout__).set_trace(sys._getframe().f_back)",valid
+q19932,d19932,1,how to raise a number to a power in python 3,"def _power(ctx, number, power):
+    """"""
+    Returns the result of a number raised to a power
+    """"""
+    return decimal_pow(conversions.to_decimal(number, ctx), conversions.to_decimal(power, ctx))",valid
+q19933,d19933,1,how to set width of bar in horizontal bar chart python,"def _change_height(self, ax, new_value):
+        """"""Make bars in horizontal bar chart thinner""""""
+        for patch in ax.patches:
+            current_height = patch.get_height()
+            diff = current_height - new_value
+
+            # we change the bar height
+            patch.set_height(new_value)
+
+            # we recenter the bar
+            patch.set_y(patch.get_y() + diff * .5)",valid
+q19934,d19934,1,writing javascript in python for webpage,"def add_to_js(self, name, var):
+        """"""Add an object to Javascript.""""""
+        frame = self.page().mainFrame()
+        frame.addToJavaScriptWindowObject(name, var)",valid
+q19935,d19935,1,python two vector multiply,"def dot_v2(vec1, vec2):
+    """"""Return the dot product of two vectors""""""
+
+    return vec1.x * vec2.x + vec1.y * vec2.y",valid
+q19936,d19936,1,python dynamically read args in functions,"def parsed_args():
+    parser = argparse.ArgumentParser(description=""""""python runtime functions"""""", epilog="""")
+    parser.add_argument('command',nargs='*',
+        help=""Name of the function to run with arguments"")
+    args = parser.parse_args()
+    return (args, parser)",valid
+q19937,d19937,1,python draw line with scope and intercept,"def vline(self, x, y, height, color):
+        """"""Draw a vertical line up to a given length.""""""
+        self.rect(x, y, 1, height, color, fill=True)",valid
+q19938,d19938,1,python good way to load a yaml file,"def load_yaml(filepath):
+    """"""Convenience function for loading yaml-encoded data from disk.""""""
+    with open(filepath) as f:
+        txt = f.read()
+    return yaml.load(txt)",valid
+q19939,d19939,1,python detect if a file is a symbolic link,"def is_symlink(self):
+        """"""
+        Whether this path is a symbolic link.
+        """"""
+        try:
+            return S_ISLNK(self.lstat().st_mode)
+        except OSError as e:
+            if e.errno != ENOENT:
+                raise
+            # Path doesn't exist
+            return False",valid
+q19940,d19940,1,test if multiple variables are none python,"def _not_none(items):
+    """"""Whether the item is a placeholder or contains a placeholder.""""""
+    if not isinstance(items, (tuple, list)):
+        items = (items,)
+    return all(item is not _none for item in items)",valid
+q19941,d19941,1,delete a column in python db,"def drop_column(self, tablename: str, fieldname: str) -> int:
+        """"""Drops (deletes) a column from an existing table.""""""
+        sql = ""ALTER TABLE {} DROP COLUMN {}"".format(tablename, fieldname)
+        log.info(sql)
+        return self.db_exec_literal(sql)",valid
+q19942,d19942,1,calculate the eigen values in python,"def center_eigenvalue_diff(mat):
+    """"""Compute the eigvals of mat and then find the center eigval difference.""""""
+    N = len(mat)
+    evals = np.sort(la.eigvals(mat))
+    diff = np.abs(evals[N/2] - evals[N/2-1])
+    return diff",valid
+q19943,d19943,1,python read adb devices,"def list_adb_devices_by_usb_id():
+    """"""List the usb id of all android devices connected to the computer that
+    are detected by adb.
+
+    Returns:
+        A list of strings that are android device usb ids. Empty if there's
+        none.
+    """"""
+    out = adb.AdbProxy().devices(['-l'])
+    clean_lines = new_str(out, 'utf-8').strip().split('\n')
+    results = []
+    for line in clean_lines:
+        tokens = line.strip().split()
+        if len(tokens) > 2 and tokens[1] == 'device':
+            results.append(tokens[2])
+    return results",valid
+q19944,d19944,1,how to capitalize only the first letter of a string in python,"def to_capitalized_camel_case(snake_case_string):
+    """"""
+    Convert a string from snake case to camel case with the first letter capitalized. For example, ""some_var""
+    would become ""SomeVar"".
+
+    :param snake_case_string: Snake-cased string to convert to camel case.
+    :returns: Camel-cased version of snake_case_string.
+    """"""
+    parts = snake_case_string.split('_')
+    return ''.join([i.title() for i in parts])",valid
+q19945,d19945,1,python function that takes a string and returns an int,"def get_number(s, cast=int):
+    """"""
+    Try to get a number out of a string, and cast it.
+    """"""
+    import string
+    d = """".join(x for x in str(s) if x in string.digits)
+    return cast(d)",valid
+q19946,d19946,1,python lookup and add idiom,"def _import(module, cls):
+    """"""
+    A messy way to import library-specific classes.
+    TODO: I should really make a factory class or something, but I'm lazy.
+    Plus, factories remind me a lot of java...
+    """"""
+    global Scanner
+
+    try:
+        cls = str(cls)
+        mod = __import__(str(module), globals(), locals(), [cls], 1)
+        Scanner = getattr(mod, cls)
+    except ImportError:
+        pass",valid
+q19947,d19947,1,python elementtree delete namespace,"def recClearTag(element):
+    """"""Applies maspy.xml.clearTag() to the tag attribute of the ""element"" and
+    recursively to all child elements.
+
+    :param element: an :instance:`xml.etree.Element`
+    """"""
+    children = element.getchildren()
+    if len(children) > 0:
+        for child in children:
+            recClearTag(child)
+    element.tag = clearTag(element.tag)",valid
+q19948,d19948,1,what can you store in a python session,"def save_session(self, sid, session, namespace=None):
+        """"""Store the user session for a client.
+
+        The only difference with the :func:`socketio.Server.save_session`
+        method is that when the ``namespace`` argument is not given the
+        namespace associated with the class is used.
+        """"""
+        return self.server.save_session(
+            sid, session, namespace=namespace or self.namespace)",valid
+q19949,d19949,1,wrapping python as a wrapper,"def library(func):
+    """"""
+    A decorator for providing a unittest with a library and have it called only
+    once.
+    """"""
+    @wraps(func)
+    def wrapped(*args, **kwargs):
+        """"""Transparent wrapper.""""""
+        return func(*args, **kwargs)
+    SINGLES.append(wrapped)
+    return wrapped",valid
+q19950,d19950,1,configure a list of characters into a string python,"def delimited(items, character='|'):
+    """"""Returns a character delimited version of the provided list as a Python string""""""
+    return '|'.join(items) if type(items) in (list, tuple, set) else items",valid
+q19951,d19951,1,python list of self variables,"def vars_(self):
+        """""" Returns symbol instances corresponding to variables
+        of the current scope.
+        """"""
+        return [x for x in self[self.current_scope].values() if x.class_ == CLASS.var]",valid
+q19952,d19952,1,how to stop streaming data python,"def stop(self):
+        """"""Stop stream.""""""
+        if self.stream and self.stream.session.state != STATE_STOPPED:
+            self.stream.stop()",valid
+q19953,d19953,1,python create remote file ssh,"def send_file(self, local_path, remote_path, user='root', unix_mode=None):
+        """"""Upload a local file on the remote host.
+        """"""
+        self.enable_user(user)
+        return self.ssh_pool.send_file(user, local_path, remote_path, unix_mode=unix_mode)",valid
+q19954,d19954,1,get the first value in a series python,"def reduce_fn(x):
+    """"""
+    Aggregation function to get the first non-zero value.
+    """"""
+    values = x.values if pd and isinstance(x, pd.Series) else x
+    for v in values:
+        if not is_nan(v):
+            return v
+    return np.NaN",valid
+q19955,d19955,1,fetch a variable from its name + python,"def _get_var_from_string(item):
+    """""" Get resource variable. """"""
+    modname, varname = _split_mod_var_names(item)
+    if modname:
+        mod = __import__(modname, globals(), locals(), [varname], -1)
+        return getattr(mod, varname)
+    else:
+        return globals()[varname]",valid
+q19956,d19956,1,how to change dimensions of a window in python,"def setwinsize(self, rows, cols):
+        """"""Set the terminal window size of the child tty.
+        """"""
+        self._winsize = (rows, cols)
+        self.pty.set_size(cols, rows)",valid
+q19957,d19957,1,python numpy array fix dtype,"def dict_to_numpy_array(d):
+    """"""
+    Convert a dict of 1d array to a numpy recarray
+    """"""
+    return fromarrays(d.values(), np.dtype([(str(k), v.dtype) for k, v in d.items()]))",valid
+q19958,d19958,1,python3 extending an empty diff results in none type,"def default_diff(latest_config, current_config):
+    """"""Determine if two revisions have actually changed.""""""
+    # Pop off the fields we don't care about:
+    pop_no_diff_fields(latest_config, current_config)
+
+    diff = DeepDiff(
+        latest_config,
+        current_config,
+        ignore_order=True
+    )
+    return diff",valid
+q19959,d19959,1,windows cmd python display width,"def get_width():
+    """"""Get terminal width""""""
+    # Get terminal size
+    ws = struct.pack(""HHHH"", 0, 0, 0, 0)
+    ws = fcntl.ioctl(sys.stdout.fileno(), termios.TIOCGWINSZ, ws)
+    lines, columns, x, y = struct.unpack(""HHHH"", ws)
+    width = min(columns * 39 // 40, columns - 2)
+    return width",valid
+q19960,d19960,1,top values in list python,"def top(self, topn=10):
+        """"""
+        Get a list of the top ``topn`` features in this :class:`.Feature`\.
+
+        Examples
+        --------
+
+        .. code-block:: python
+
+        >>> myFeature = Feature([('the', 2), ('pine', 1), ('trapezoid', 5)])
+        >>> myFeature.top(1)
+        [('trapezoid', 5)]
+
+        Parameters
+        ----------
+        topn : int
+
+        Returns
+        -------
+        list
+        """"""
+        return [self[i] for i in argsort(list(zip(*self))[1])[::-1][:topn]]",valid
+q19961,d19961,1,md5 value of a file python,"def get_file_md5sum(path):
+    """"""Calculate the MD5 hash for a file.""""""
+    with open(path, 'rb') as fh:
+        h = str(hashlib.md5(fh.read()).hexdigest())
+    return h",valid
+q19962,d19962,1,code to create folders in python,"def mkdir(dir, enter):
+    """"""Create directory with template for topic of the current environment
+
+    """"""
+
+    if not os.path.exists(dir):
+        os.makedirs(dir)",valid
+q19963,d19963,1,python check if certain length of input equals something,"def check_lengths(*arrays):
+    """"""
+    tool to ensure input and output data have the same number of samples
+
+    Parameters
+    ----------
+    *arrays : iterable of arrays to be checked
+
+    Returns
+    -------
+    None
+    """"""
+    lengths = [len(array) for array in arrays]
+    if len(np.unique(lengths)) > 1:
+        raise ValueError('Inconsistent data lengths: {}'.format(lengths))",valid
+q19964,d19964,1,python iterate chunks of string,"def generate_chunks(string, num_chars):
+    """"""Yield num_chars-character chunks from string.""""""
+    for start in range(0, len(string), num_chars):
+        yield string[start:start+num_chars]",valid
+q19965,d19965,1,how to check datatype in data frame in python,"def _validate_pos(df):
+    """"""Validates the returned positional object
+    """"""
+    assert isinstance(df, pd.DataFrame)
+    assert [""seqname"", ""position"", ""strand""] == df.columns.tolist()
+    assert df.position.dtype == np.dtype(""int64"")
+    assert df.strand.dtype == np.dtype(""O"")
+    assert df.seqname.dtype == np.dtype(""O"")
+    return df",valid
+q19966,d19966,1,python get first object in a list,"def findfirst(f, coll):
+    """"""Return first occurrence matching f, otherwise None""""""
+    result = list(dropwhile(f, coll))
+    return result[0] if result else None",valid
+q19967,d19967,1,python extract all numbers in a string,"def get_numbers(s):
+    """"""Extracts all integers from a string an return them in a list""""""
+
+    result = map(int, re.findall(r'[0-9]+', unicode(s)))
+    return result + [1] * (2 - len(result))",valid
+q19968,d19968,1,python unittest assert not raises,"def assert_is_not(expected, actual, message=None, extra=None):
+    """"""Raises an AssertionError if expected is actual.""""""
+    assert expected is not actual, _assert_fail_message(
+        message, expected, actual, ""is"", extra
+    )",valid
+q19969,d19969,1,python zmq check if connected,"def start(self, test_connection=True):
+        """"""Starts connection to server if not existent.
+
+        NO-OP if connection is already established.
+        Makes ping-pong test as well if desired.
+
+        """"""
+        if self._context is None:
+            self._logger.debug('Starting Client')
+            self._context = zmq.Context()
+            self._poll = zmq.Poller()
+            self._start_socket()
+            if test_connection:
+                self.test_ping()",valid
+q19970,d19970,1,using string to generate datetime date in python,"def get_from_gnucash26_date(date_str: str) -> date:
+    """""" Creates a datetime from GnuCash 2.6 date string """"""
+    date_format = ""%Y%m%d""
+    result = datetime.strptime(date_str, date_format).date()
+    return result",valid
+q19971,d19971,1,python list comprehension flatten,"def flatten_list(l: List[list]) -> list:
+    """""" takes a list of lists, l and returns a flat list
+    """"""
+    return [v for inner_l in l for v in inner_l]",valid
+q19972,d19972,1,python code remove duplicate labels,"def get_labels(labels):
+    """"""Create unique labels.""""""
+    label_u = unique_labels(labels)
+    label_u_line = [i + ""_line"" for i in label_u]
+    return label_u, label_u_line",valid
+q19973,d19973,1,heatmap python set the axis limits,"def set_mlimits(self, row, column, min=None, max=None):
+        """"""Set limits for the point meta (colormap).
+
+        Point meta values outside this range will be clipped.
+
+        :param min: value for start of the colormap.
+        :param max: value for end of the colormap.
+
+        """"""
+        subplot = self.get_subplot_at(row, column)
+        subplot.set_mlimits(min, max)",valid
+q19974,d19974,1,rotate between items in a list python,"def iprotate(l, steps=1):
+    r""""""Like rotate, but modifies `l` in-place.
+
+    >>> l = [1,2,3]
+    >>> iprotate(l) is l
+    True
+    >>> l
+    [2, 3, 1]
+    >>> iprotate(iprotate(l, 2), -3)
+    [1, 2, 3]
+
+    """"""
+    if len(l):
+        steps %= len(l)
+        if steps:
+            firstPart = l[:steps]
+            del l[:steps]
+            l.extend(firstPart)
+    return l",valid
+q19975,d19975,1,how to exclude item from index python,"def _remove_from_index(index, obj):
+    """"""Removes object ``obj`` from the ``index``.""""""
+    try:
+        index.value_map[indexed_value(index, obj)].remove(obj.id)
+    except KeyError:
+        pass",valid
+q19976,d19976,1,remove punctuation and stop words python nltk,"def wordify(text):
+    """"""Generate a list of words given text, removing punctuation.
+
+    Parameters
+    ----------
+    text : unicode
+        A piece of english text.
+
+    Returns
+    -------
+    words : list
+        List of words.
+    """"""
+    stopset = set(nltk.corpus.stopwords.words('english'))
+    tokens = nltk.WordPunctTokenizer().tokenize(text)
+    return [w for w in tokens if w not in stopset]",valid
+q19977,d19977,1,strip spaces from columns in python,"def strip_columns(tab):
+    """"""Strip whitespace from string columns.""""""
+    for colname in tab.colnames:
+        if tab[colname].dtype.kind in ['S', 'U']:
+            tab[colname] = np.core.defchararray.strip(tab[colname])",valid
+q19978,d19978,1,python datetime get last month number,"def get_last_day_of_month(t: datetime) -> int:
+    """"""
+    Returns day number of the last day of the month
+    :param t: datetime
+    :return: int
+    """"""
+    tn = t + timedelta(days=32)
+    tn = datetime(year=tn.year, month=tn.month, day=1)
+    tt = tn - timedelta(hours=1)
+    return tt.day",valid
+q19979,d19979,1,python assertassert no description,"def assert_is_not(expected, actual, message=None, extra=None):
+    """"""Raises an AssertionError if expected is actual.""""""
+    assert expected is not actual, _assert_fail_message(
+        message, expected, actual, ""is"", extra
+    )",valid
+q19980,d19980,1,python program calculating angle from two points,"def angle_between_vectors(x, y):
+    """""" Compute the angle between vector x and y """"""
+    dp = dot_product(x, y)
+    if dp == 0:
+        return 0
+    xm = magnitude(x)
+    ym = magnitude(y)
+    return math.acos(dp / (xm*ym)) * (180. / math.pi)",valid
+q19981,d19981,1,python split iterable into batches,"def ibatch(iterable, size):
+    """"""Yield a series of batches from iterable, each size elements long.""""""
+    source = iter(iterable)
+    while True:
+        batch = itertools.islice(source, size)
+        yield itertools.chain([next(batch)], batch)",valid
+q19982,d19982,1,easy python decompiler invalid pys file,"def disassemble_file(filename, outstream=None):
+    """"""
+    disassemble Python byte-code file (.pyc)
+
+    If given a Python source file ("".py"") file, we'll
+    try to find the corresponding compiled object.
+    """"""
+    filename = check_object_path(filename)
+    (version, timestamp, magic_int, co, is_pypy,
+     source_size) = load_module(filename)
+    if type(co) == list:
+        for con in co:
+            disco(version, con, outstream)
+    else:
+        disco(version, co, outstream, is_pypy=is_pypy)
+    co = None",valid
+q19983,d19983,1,close stdin subprocess python,"def _finish(self):
+        """"""
+        Closes and waits for subprocess to exit.
+        """"""
+        if self._process.returncode is None:
+            self._process.stdin.flush()
+            self._process.stdin.close()
+            self._process.wait()
+            self.closed = True",valid
+q19984,d19984,1,remove a value from all keys in a dictionary python,"def _delete_keys(dct, keys):
+    """"""Returns a copy of dct without `keys` keys
+    """"""
+    c = deepcopy(dct)
+    assert isinstance(keys, list)
+    for k in keys:
+        c.pop(k)
+    return c",valid
+q19985,d19985,1,assertion error python how to solve,"def process_instance(self, instance):
+        self.log.debug(""e = mc^2"")
+        self.log.info(""About to fail.."")
+        self.log.warning(""Failing.. soooon.."")
+        self.log.critical(""Ok, you're done."")
+        assert False, """"""ValidateFailureMock was destined to fail..
+
+Here's some extended information about what went wrong.
+
+It has quite the long string associated with it, including
+a few newlines and a list.
+
+- Item 1
+- Item 2
+
+""""""",valid
+q19986,d19986,1,python remove words from sentences in a list,"def remove_empty_text(utterances: List[Utterance]) -> List[Utterance]:
+    """"""Remove empty utterances from a list of utterances
+    Args:
+        utterances: The list of utterance we are processing
+    """"""
+    return [utter for utter in utterances if utter.text.strip() != """"]",valid
+q19987,d19987,1,python iterate over many regex sub,"def _sub_patterns(patterns, text):
+    """"""
+    Apply re.sub to bunch of (pattern, repl)
+    """"""
+    for pattern, repl in patterns:
+        text = re.sub(pattern, repl, text)
+    return text",valid
+q19988,d19988,1,python multiindex get index freeze,"def validate_multiindex(self, obj):
+        """"""validate that we can store the multi-index; reset and return the
+        new object
+        """"""
+        levels = [l if l is not None else ""level_{0}"".format(i)
+                  for i, l in enumerate(obj.index.names)]
+        try:
+            return obj.reset_index(), levels
+        except ValueError:
+            raise ValueError(""duplicate names/columns in the multi-index when ""
+                             ""storing as a table"")",valid
+q19989,d19989,1,python two range union,"def __or__(self, other):
+        """"""Return the union of two RangeSets as a new RangeSet.
+
+        (I.e. all elements that are in either set.)
+        """"""
+        if not isinstance(other, set):
+            return NotImplemented
+        return self.union(other)",valid
+q19990,d19990,1,decode object to bytes python,"def _decode(self, obj, context):
+        """"""
+        Get the python representation of the obj
+        """"""
+        return b''.join(map(int2byte, [c + 0x60 for c in bytearray(obj)])).decode(""utf8"")",valid
+q19991,d19991,1,limit float decimals in python,"def roundClosestValid(val, res, decimals=None):
+        """""" round to closest resolution """"""
+        if decimals is None and ""."" in str(res):
+            decimals = len(str(res).split('.')[1])
+
+        return round(round(val / res) * res, decimals)",valid
+q19992,d19992,1,delete an element from set python,"def remove_once(gset, elem):
+    """"""Remove the element from a set, lists or dict.
+    
+        >>> L = [""Lucy""]; S = set([""Sky""]); D = { ""Diamonds"": True };
+        >>> remove_once(L, ""Lucy""); remove_once(S, ""Sky""); remove_once(D, ""Diamonds"");
+        >>> print L, S, D
+        [] set([]) {}
+
+    Returns the element if it was removed. Raises one of the exceptions in 
+    :obj:`RemoveError` otherwise.
+    """"""
+    remove = getattr(gset, 'remove', None)
+    if remove is not None: remove(elem)
+    else: del gset[elem]
+    return elem",valid
+q19993,d19993,1,object id in python equivalent in golang,"def generate_id(self, obj):
+        """"""Generate unique document id for ElasticSearch.""""""
+        object_type = type(obj).__name__.lower()
+        return '{}_{}'.format(object_type, self.get_object_id(obj))",valid
+q19994,d19994,1,python create dictionary with keys and no values,"def clean_map(obj: Mapping[Any, Any]) -> Mapping[Any, Any]:
+    """"""
+    Return a new copied dictionary without the keys with ``None`` values from
+    the given Mapping object.
+    """"""
+    return {k: v for k, v in obj.items() if v is not None}",valid
+q19995,d19995,1,python check if directory is writable,"def _writable_dir(path):
+    """"""Whether `path` is a directory, to which the user has write access.""""""
+    return os.path.isdir(path) and os.access(path, os.W_OK)",valid
+q19996,d19996,1,python df change type,"def _to_corrected_pandas_type(dt):
+    """"""
+    When converting Spark SQL records to Pandas DataFrame, the inferred data type may be wrong.
+    This method gets the corrected data type for Pandas if that type may be inferred uncorrectly.
+    """"""
+    import numpy as np
+    if type(dt) == ByteType:
+        return np.int8
+    elif type(dt) == ShortType:
+        return np.int16
+    elif type(dt) == IntegerType:
+        return np.int32
+    elif type(dt) == FloatType:
+        return np.float32
+    else:
+        return None",valid
+q19997,d19997,1,how to put json in file python,"def save(self, fname):
+        """""" Saves the dictionary in json format
+        :param fname: file to save to
+        """"""
+        with open(fname, 'wb') as f:
+            json.dump(self, f)",valid
+q19998,d19998,1,set a rect to a variable python,"def setRect(self, rect):
+		""""""
+		Sets the window bounds from a tuple of (x,y,w,h)
+		""""""
+		self.x, self.y, self.w, self.h = rect",valid
+q19999,d19999,1,python borderless table via format function,"def adapter(data, headers, **kwargs):
+    """"""Wrap vertical table in a function for TabularOutputFormatter.""""""
+    keys = ('sep_title', 'sep_character', 'sep_length')
+    return vertical_table(data, headers, **filter_dict_by_key(kwargs, keys))",valid
+q20000,d20000,1,how to select region in array python,"def select_from_array(cls, array, identifier):
+        """"""Return a region from a numpy array.
+        
+        :param array: :class:`numpy.ndarray`
+        :param identifier: value representing the region to select in the array
+        :returns: :class:`jicimagelib.region.Region`
+        """"""
+
+        base_array = np.zeros(array.shape)
+        array_coords = np.where(array == identifier)
+        base_array[array_coords] = 1
+
+        return cls(base_array)",valid
+q20001,d20001,1,python is not not none,"def less_strict_bool(x):
+    """"""Idempotent and None-safe version of strict_bool.""""""
+    if x is None:
+        return False
+    elif x is True or x is False:
+        return x
+    else:
+        return strict_bool(x)",valid
+q20002,d20002,1,python dir is writable,"def is_writable_by_others(filename):
+    """"""Check if file or directory is world writable.""""""
+    mode = os.stat(filename)[stat.ST_MODE]
+    return mode & stat.S_IWOTH",valid
+q20003,d20003,1,behave python element not visible,"def show(self):
+        """""" Ensure the widget is shown.
+        Calling this method will also set the widget visibility to True.
+        """"""
+        self.visible = True
+        if self.proxy_is_active:
+            self.proxy.ensure_visible()",valid
+q20004,d20004,1,python detect change of slope,"def click_estimate_slope():
+    """"""
+    Takes two clicks and returns the slope.
+
+    Right-click aborts.
+    """"""
+
+    c1 = _pylab.ginput()
+    if len(c1)==0:
+        return None
+
+    c2 = _pylab.ginput()
+    if len(c2)==0:
+        return None
+
+    return (c1[0][1]-c2[0][1])/(c1[0][0]-c2[0][0])",valid
+q20005,d20005,1,python tkinter unchecking checkbutton change variable,"def checkbox_uncheck(self, force_check=False):
+        """"""
+        Wrapper to uncheck a checkbox
+        """"""
+        if self.get_attribute('checked'):
+            self.click(force_click=force_check)",valid
+q20006,d20006,1,python json dumps numpy key,"def deserialize_ndarray_npy(d):
+    """"""
+    Deserializes a JSONified :obj:`numpy.ndarray` that was created using numpy's
+    :obj:`save` function.
+
+    Args:
+        d (:obj:`dict`): A dictionary representation of an :obj:`ndarray` object, created
+            using :obj:`numpy.save`.
+
+    Returns:
+        An :obj:`ndarray` object.
+    """"""
+    with io.BytesIO() as f:
+        f.write(json.loads(d['npy']).encode('latin-1'))
+        f.seek(0)
+        return np.load(f)",valid
+q20007,d20007,1,how to change python input to upper case,"def clean(some_string, uppercase=False):
+    """"""
+    helper to clean up an input string
+    """"""
+    if uppercase:
+        return some_string.strip().upper()
+    else:
+        return some_string.strip().lower()",valid
+q20008,d20008,1,python minidom html to dict,"def tag_to_dict(html):
+    """"""Extract tag's attributes into a `dict`.""""""
+
+    element = document_fromstring(html).xpath(""//html/body/child::*"")[0]
+    attributes = dict(element.attrib)
+    attributes[""text""] = element.text_content()
+    return attributes",valid
+q20009,d20009,1,how to remove punctuation and special charachhters in python,"def slugify(s, delimiter='-'):
+    """"""
+    Normalize `s` into ASCII and replace non-word characters with `delimiter`.
+    """"""
+    s = unicodedata.normalize('NFKD', to_unicode(s)).encode('ascii', 'ignore').decode('ascii')
+    return RE_SLUG.sub(delimiter, s).strip(delimiter).lower()",valid
+q20010,d20010,1,update figure in python to show change,"def OnUpdateFigurePanel(self, event):
+        """"""Redraw event handler for the figure panel""""""
+
+        if self.updating:
+            return
+
+        self.updating = True
+        self.figure_panel.update(self.get_figure(self.code))
+        self.updating = False",valid
+q20011,d20011,1,python hashlib of entire file,"def _hash_the_file(hasher, filename):
+    """"""Helper function for creating hash functions.
+
+    See implementation of :func:`dtoolcore.filehasher.shasum`
+    for more usage details.
+    """"""
+    BUF_SIZE = 65536
+    with open(filename, 'rb') as f:
+        buf = f.read(BUF_SIZE)
+        while len(buf) > 0:
+            hasher.update(buf)
+            buf = f.read(BUF_SIZE)
+    return hasher",valid
+q20012,d20012,1,get processing power from other devices in python,"def get_power(self):
+        """"""Check if the device is on.""""""
+        power = (yield from self.handle_int(self.API.get('power')))
+        return bool(power)",valid
+q20013,d20013,1,python get hash of file filestorage,"def get_hash(self, handle):
+        """"""Return the hash.""""""
+        fpath = self._fpath_from_handle(handle)
+        return DiskStorageBroker.hasher(fpath)",valid
+q20014,d20014,1,how to detect number of cpu cores in python,"def cpu_count() -> int:
+    """"""Returns the number of processors on this machine.""""""
+    if multiprocessing is None:
+        return 1
+    try:
+        return multiprocessing.cpu_count()
+    except NotImplementedError:
+        pass
+    try:
+        return os.sysconf(""SC_NPROCESSORS_CONF"")
+    except (AttributeError, ValueError):
+        pass
+    gen_log.error(""Could not detect number of processors; assuming 1"")
+    return 1",valid
+q20015,d20015,1,how to return the index of a number in a list python,"def is_in(self, search_list, pair):
+        """"""
+        If pair is in search_list, return the index. Otherwise return -1
+        """"""
+        index = -1
+        for nr, i in enumerate(search_list):
+            if(np.all(i == pair)):
+                return nr
+        return index",valid
+q20016,d20016,1,python list of all objects,"def getAllTriples(self):
+        """"""Returns:
+
+        list of tuples : Each tuple holds a subject, predicate, object triple
+
+        """"""
+        return [(str(s), str(p), str(o)) for s, p, o in self]",valid
+q20017,d20017,1,python iterate regex matches,"def iter_finds(regex_obj, s):
+    """"""Generate all matches found within a string for a regex and yield each match as a string""""""
+    if isinstance(regex_obj, str):
+        for m in re.finditer(regex_obj, s):
+            yield m.group()
+    else:
+        for m in regex_obj.finditer(s):
+            yield m.group()",valid
+q20018,d20018,1,python get rid of comments in json string,"def strip_comments(string, comment_symbols=frozenset(('#', '//'))):
+    """"""Strip comments from json string.
+
+    :param string: A string containing json with comments started by comment_symbols.
+    :param comment_symbols: Iterable of symbols that start a line comment (default # or //).
+    :return: The string with the comments removed.
+    """"""
+    lines = string.splitlines()
+    for k in range(len(lines)):
+        for symbol in comment_symbols:
+            lines[k] = strip_comment_line_with_symbol(lines[k], start=symbol)
+    return '\n'.join(lines)",valid
+q20019,d20019,1,python code to check if line in file exists,"def is_line_in_file(filename: str, line: str) -> bool:
+    """"""
+    Detects whether a line is present within a file.
+
+    Args:
+        filename: file to check
+        line: line to search for (as an exact match)
+    """"""
+    assert ""\n"" not in line
+    with open(filename, ""r"") as file:
+        for fileline in file:
+            if fileline == line:
+                return True
+        return False",valid
+q20020,d20020,1,python thread spawn async,"async def async_run(self) -> None:
+        """"""
+        Asynchronously run the worker, does not close connections. Useful when testing.
+        """"""
+        self.main_task = self.loop.create_task(self.main())
+        await self.main_task",valid
+q20021,d20021,1,"python ""not is none"" ""is not none""","def _not_none(items):
+    """"""Whether the item is a placeholder or contains a placeholder.""""""
+    if not isinstance(items, (tuple, list)):
+        items = (items,)
+    return all(item is not _none for item in items)",valid
+q20022,d20022,1,check if attribute exists python,"def has_attribute(module_name, attribute_name):
+    """"""Is this attribute present?""""""
+    init_file = '%s/__init__.py' % module_name
+    return any(
+        [attribute_name in init_line for init_line in open(init_file).readlines()]
+    )",valid
+q20023,d20023,1,python remove non printing characters,"def drop_bad_characters(text):
+    """"""Takes a text and drops all non-printable and non-ascii characters and
+    also any whitespace characters that aren't space.
+
+    :arg str text: the text to fix
+
+    :returns: text with all bad characters dropped
+
+    """"""
+    # Strip all non-ascii and non-printable characters
+    text = ''.join([c for c in text if c in ALLOWED_CHARS])
+    return text",valid
+q20024,d20024,1,python pool imap mutltiple argements,"def imapchain(*a, **kwa):
+    """""" Like map but also chains the results. """"""
+
+    imap_results = map( *a, **kwa )
+    return itertools.chain( *imap_results )",valid
+q20025,d20025,1,drop column if all column values are nan in python,"def clean_df(df, fill_nan=True, drop_empty_columns=True):
+    """"""Clean a pandas dataframe by:
+        1. Filling empty values with Nan
+        2. Dropping columns with all empty values
+
+    Args:
+        df: Pandas DataFrame
+        fill_nan (bool): If any empty values (strings, None, etc) should be replaced with NaN
+        drop_empty_columns (bool): If columns whose values are all empty should be dropped
+
+    Returns:
+        DataFrame: cleaned DataFrame
+
+    """"""
+    if fill_nan:
+        df = df.fillna(value=np.nan)
+    if drop_empty_columns:
+        df = df.dropna(axis=1, how='all')
+    return df.sort_index()",valid
+q20026,d20026,1,python check if end of file reached,"def eof(fd):
+    """"""Determine if end-of-file is reached for file fd.""""""
+    b = fd.read(1)
+    end = len(b) == 0
+    if not end:
+        curpos = fd.tell()
+        fd.seek(curpos - 1)
+    return end",valid
+q20027,d20027,1,set table widget cell width python,"def table_width(self):
+        """"""Return the width of the table including padding and borders.""""""
+        outer_widths = max_dimensions(self.table_data, self.padding_left, self.padding_right)[2]
+        outer_border = 2 if self.outer_border else 0
+        inner_border = 1 if self.inner_column_border else 0
+        return table_width(outer_widths, outer_border, inner_border)",valid
+q20028,d20028,1,from json to obejct python,"def json(body, charset='utf-8', **kwargs):
+    """"""Takes JSON formatted data, converting it into native Python objects""""""
+    return json_converter.loads(text(body, charset=charset))",valid
+q20029,d20029,1,redis python get list length,"def llen(self, name):
+        """"""
+        Returns the length of the list.
+
+        :param name: str     the name of the redis key
+        :return: Future()
+        """"""
+        with self.pipe as pipe:
+            return pipe.llen(self.redis_key(name))",valid
+q20030,d20030,1,proxy setup for python,"def _prepare_proxy(self, conn):
+        """"""
+        Establish tunnel connection early, because otherwise httplib
+        would improperly set Host: header to proxy's IP:port.
+        """"""
+        conn.set_tunnel(self._proxy_host, self.port, self.proxy_headers)
+        conn.connect()",valid
+q20031,d20031,1,python check type equals to,"def is_value_type_valid_for_exact_conditions(self, value):
+    """""" Method to validate if the value is valid for exact match type evaluation.
+
+    Args:
+      value: Value to validate.
+
+    Returns:
+      Boolean: True if value is a string, boolean, or number. Otherwise False.
+    """"""
+    # No need to check for bool since bool is a subclass of int
+    if isinstance(value, string_types) or isinstance(value, (numbers.Integral, float)):
+      return True
+
+    return False",valid
+q20032,d20032,1,python remove none values from a list,"def filter_none(list_of_points):
+    """"""
+    
+    :param list_of_points: 
+    :return: list_of_points with None's removed
+    """"""
+    remove_elementnone = filter(lambda p: p is not None, list_of_points)
+    remove_sublistnone = filter(lambda p: not contains_none(p), remove_elementnone)
+    return list(remove_sublistnone)",valid
+q20033,d20033,1,how to see all variables in python,"def caller_locals():
+    """"""Get the local variables in the caller's frame.""""""
+    import inspect
+    frame = inspect.currentframe()
+    try:
+        return frame.f_back.f_back.f_locals
+    finally:
+        del frame",valid
+q20034,d20034,1,python create a filter with cutoff frequency,"def fft_bandpassfilter(data, fs, lowcut, highcut):
+    """"""
+    http://www.swharden.com/blog/2009-01-21-signal-filtering-with-python/#comment-16801
+    """"""
+    fft = np.fft.fft(data)
+    # n = len(data)
+    # timestep = 1.0 / fs
+    # freq = np.fft.fftfreq(n, d=timestep)
+    bp = fft.copy()
+
+    # Zero out fft coefficients
+    # bp[10:-10] = 0
+
+    # Normalise
+    # bp *= real(fft.dot(fft))/real(bp.dot(bp))
+
+    bp *= fft.dot(fft) / bp.dot(bp)
+
+    # must multipy by 2 to get the correct amplitude
+    ibp = 12 * np.fft.ifft(bp)
+    return ibp",valid
+q20035,d20035,1,python shuffle columns of a matrix,"def _reshuffle(mat, shape):
+    """"""Reshuffle the indicies of a bipartite matrix A[ij,kl] -> A[lj,ki].""""""
+    return np.reshape(
+        np.transpose(np.reshape(mat, shape), (3, 1, 2, 0)),
+        (shape[3] * shape[1], shape[0] * shape[2]))",valid
+q20036,d20036,1,python delete all listswith similar name,"def distinct(l):
+    """"""
+    Return a list where the duplicates have been removed.
+
+    Args:
+        l (list): the list to filter.
+
+    Returns:
+        list: the same list without duplicates.
+    """"""
+    seen = set()
+    seen_add = seen.add
+    return (_ for _ in l if not (_ in seen or seen_add(_)))",valid
+q20037,d20037,1,round numbers in array to nearest whole python,"def round_array(array_in):
+    """"""
+    arr_out = round_array(array_in)
+
+    Rounds an array and recasts it to int. Also works on scalars.
+    """"""
+    if isinstance(array_in, ndarray):
+        return np.round(array_in).astype(int)
+    else:
+        return int(np.round(array_in))",valid
+q20038,d20038,1,change utc time to relative time python,"def datetime_local_to_utc(local):
+    """"""
+    Simple function to convert naive :std:`datetime.datetime` object containing
+    local time to a naive :std:`datetime.datetime` object with UTC time.
+    """"""
+    timestamp = time.mktime(local.timetuple())
+    return datetime.datetime.utcfromtimestamp(timestamp)",valid
+q20039,d20039,1,how to check if file is not empty python,"def file_empty(fp):
+    """"""Determine if a file is empty or not.""""""
+    # for python 2 we need to use a homemade peek()
+    if six.PY2:
+        contents = fp.read()
+        fp.seek(0)
+        return not bool(contents)
+
+    else:
+        return not fp.peek()",valid
+q20040,d20040,1,area of a triangle using python,"def get_tri_area(pts):
+    """"""
+    Given a list of coords for 3 points,
+    Compute the area of this triangle.
+
+    Args:
+        pts: [a, b, c] three points
+    """"""
+    a, b, c = pts[0], pts[1], pts[2]
+    v1 = np.array(b) - np.array(a)
+    v2 = np.array(c) - np.array(a)
+    area_tri = abs(sp.linalg.norm(sp.cross(v1, v2)) / 2)
+    return area_tri",valid
+q20041,d20041,1,python make a copy not reference,"def copy(obj):
+    def copy(self):
+        """"""
+        Copy self to a new object.
+        """"""
+        from copy import deepcopy
+
+        return deepcopy(self)
+    obj.copy = copy
+    return obj",valid
+q20042,d20042,1,python heappush max heap,"def _heapify_max(x):
+    """"""Transform list into a maxheap, in-place, in O(len(x)) time.""""""
+    n = len(x)
+    for i in reversed(range(n//2)):
+        _siftup_max(x, i)",valid
+q20043,d20043,1,pythonreturn json file from a function,"def information(filename):
+    """"""Returns the file exif""""""
+    check_if_this_file_exist(filename)
+    filename = os.path.abspath(filename)
+    result = get_json(filename)
+    result = result[0]
+    return result",valid
+q20044,d20044,1,python check if file can be opened,"def is_readable(filename):
+    """"""Check if file is a regular file and is readable.""""""
+    return os.path.isfile(filename) and os.access(filename, os.R_OK)",valid
+q20045,d20045,1,python lastworking day of month,"def get_last_weekday_in_month(year, month, weekday):
+        """"""Get the last weekday in a given month. e.g:
+
+        >>> # the last monday in Jan 2013
+        >>> Calendar.get_last_weekday_in_month(2013, 1, MON)
+        datetime.date(2013, 1, 28)
+        """"""
+        day = date(year, month, monthrange(year, month)[1])
+        while True:
+            if day.weekday() == weekday:
+                break
+            day = day - timedelta(days=1)
+        return day",valid
+q20046,d20046,1,how to get the maximum cell in one row in python,"def argmax(self, rows: List[Row], column: ComparableColumn) -> List[Row]:
+        """"""
+        Takes a list of rows and a column name and returns a list containing a single row (dict from
+        columns to cells) that has the maximum numerical value in the given column. We return a list
+        instead of a single dict to be consistent with the return type of ``select`` and
+        ``all_rows``.
+        """"""
+        if not rows:
+            return []
+        value_row_pairs = [(row.values[column.name], row) for row in rows]
+        if not value_row_pairs:
+            return []
+        # Returns a list containing the row with the max cell value.
+        return [sorted(value_row_pairs, key=lambda x: x[0], reverse=True)[0][1]]",valid
+q20047,d20047,1,redefine the range in python,"def negate(self):
+        """"""Reverse the range""""""
+        self.from_value, self.to_value = self.to_value, self.from_value
+        self.include_lower, self.include_upper = self.include_upper, self.include_lower",valid
+q20048,d20048,1,escape percent sign in python,"def quote(s, unsafe='/'):
+    """"""Pass in a dictionary that has unsafe characters as the keys, and the percent
+    encoded value as the value.""""""
+    res = s.replace('%', '%25')
+    for c in unsafe:
+        res = res.replace(c, '%' + (hex(ord(c)).upper())[2:])
+    return res",valid
+q20049,d20049,1,plot kde over histogram python,"def plot_kde(data, ax, title=None, color='r', fill_bt=True):
+    """"""
+    Plot a smoothed (by kernel density estimate) histogram.
+    :type data: numpy array
+    :param data: An array containing the data to be plotted
+
+    :type ax: matplotlib.Axes
+    :param ax: The Axes object to draw to
+
+    :type title: str
+    :param title: The plot title
+
+    :type color: str
+    :param color: The color of the histogram line and fill. Note that the fill
+                  will be plotted with an alpha of 0.35.
+
+    :type fill_bt: bool
+    :param fill_bt: Specify whether to fill the area beneath the histogram line
+    """"""
+    if isinstance(data, list):
+        data = np.asarray(data)
+    e = kde.KDEUnivariate(data.astype(np.float))
+    e.fit()
+    ax.plot(e.support, e.density, color=color, alpha=0.9, linewidth=2.25)
+    if fill_bt:
+        ax.fill_between(e.support, e.density, alpha=.35, zorder=1,
+                        antialiased=True, color=color)
+    if title is not None:
+        t = ax.set_title(title)
+        t.set_y(1.05)",valid
+q20050,d20050,1,normalize to 1 in python,"def normalize(numbers):
+    """"""Multiply each number by a constant such that the sum is 1.0
+    >>> normalize([1,2,1])
+    [0.25, 0.5, 0.25]
+    """"""
+    total = float(sum(numbers))
+    return [n / total for n in numbers]",valid
+q20051,d20051,1,python interpolate between different coordinate matrices,"def _linearInterpolationTransformMatrix(matrix1, matrix2, value):
+    """""" Linear, 'oldstyle' interpolation of the transform matrix.""""""
+    return tuple(_interpolateValue(matrix1[i], matrix2[i], value) for i in range(len(matrix1)))",valid
+q20052,d20052,1,see properties of an object python,"def get_public_members(obj):
+    """"""
+    Retrieves a list of member-like objects (members or properties) that are
+    publically exposed.
+
+    :param obj: The object to probe.
+    :return:    A list of strings.
+    """"""
+    return {attr: getattr(obj, attr) for attr in dir(obj)
+            if not attr.startswith(""_"")
+            and not hasattr(getattr(obj, attr), '__call__')}",valid
+q20053,d20053,1,how to check if sprites collide in python,"def check_player_collision(self):
+        """"""Check to see if we are colliding with the player.""""""
+        player_tiles = r.TileMapManager.active_map.grab_collisions(self.char.coords)
+        enemy_tiles = r.TileMapManager.active_map.grab_collisions(self.coords)
+
+        #Check to see if any of the tiles are the same. If so, there is a collision.
+        for ptile in player_tiles:
+            for etile in enemy_tiles:
+                if r.TileMapManager.active_map.pixels_to_tiles(ptile.coords) == r.TileMapManager.active_map.pixels_to_tiles(etile.coords):
+                    return True
+
+        return False",valid
+q20054,d20054,1,python function get all objects of certain type,"def get_object_or_child_by_type(self, *types):
+        """""" Get object if child already been read or get child.
+
+        Use this method for fast access to objects in case of static configurations.
+
+        :param types: requested object types.
+        :return: all children of the specified types.
+        """"""
+
+        objects = self.get_objects_or_children_by_type(*types)
+        return objects[0] if any(objects) else None",valid
+q20055,d20055,1,how to cast an object as a float python,"def _tofloat(obj):
+    """"""Convert to float if object is a float string.""""""
+    if ""inf"" in obj.lower().strip():
+        return obj
+    try:
+        return int(obj)
+    except ValueError:
+        try:
+            return float(obj)
+        except ValueError:
+            return obj",valid
+q20056,d20056,1,python redis close conn,"def exit(self):
+        """"""
+        Closes the connection
+        """"""
+        self.pubsub.unsubscribe()
+        self.client.connection_pool.disconnect()
+
+        logger.info(""Connection to Redis closed"")",valid
+q20057,d20057,1,python dialog box to specify folder,"def ask_folder(message='Select folder.', default='', title=''):
+    """"""
+    A dialog to get a directory name.
+    Returns the name of a directory, or None if user chose to cancel.
+    If the ""default"" argument specifies a directory name, and that
+    directory exists, then the dialog box will start with that directory.
+
+    :param message: message to be displayed.
+    :param title: window title
+    :param default: default folder path
+    :rtype: None or string
+    """"""
+    return backend_api.opendialog(""ask_folder"", dict(message=message, default=default, title=title))",valid
+q20058,d20058,1,python how to remove docstrings from compiled code,"def debug_src(src, pm=False, globs=None):
+    """"""Debug a single doctest docstring, in argument `src`'""""""
+    testsrc = script_from_examples(src)
+    debug_script(testsrc, pm, globs)",valid
+q20059,d20059,1,math normalize a matrix python,"def v_normalize(v):
+    """"""
+    Normalizes the given vector.
+    
+    The vector given may have any number of dimensions.
+    """"""
+    vmag = v_magnitude(v)
+    return [ v[i]/vmag  for i in range(len(v)) ]",valid
+q20060,d20060,1,passing functions as argumetns python,"def def_linear(fun):
+    """"""Flags that a function is linear wrt all args""""""
+    defjvp_argnum(fun, lambda argnum, g, ans, args, kwargs:
+                  fun(*subval(args, argnum, g), **kwargs))",valid
+q20061,d20061,1,to get the next line in python,"def __next__(self):
+        """"""
+
+        :return: a pair (1-based line number in the input, row)
+        """"""
+        # Retrieve the row, thereby incrementing the line number:
+        row = super(UnicodeReaderWithLineNumber, self).__next__()
+        return self.lineno + 1, row",valid
+q20062,d20062,1,get table column names from database python,"def get_column_names(engine: Engine, tablename: str) -> List[str]:
+    """"""
+    Get all the database column names for the specified table.
+    """"""
+    return [info.name for info in gen_columns_info(engine, tablename)]",valid
+q20063,d20063,1,python sparse matrix features name,"def build_columns(self, X, verbose=False):
+        """"""construct the model matrix columns for the term
+
+        Parameters
+        ----------
+        X : array-like
+            Input dataset with n rows
+
+        verbose : bool
+            whether to show warnings
+
+        Returns
+        -------
+        scipy sparse array with n rows
+        """"""
+        return sp.sparse.csc_matrix(X[:, self.feature][:, np.newaxis])",valid
+q20064,d20064,1,python get objectthat called a function,"def __get__(self, obj, objtype):
+        """""" Support instance methods """"""
+        import functools
+        return functools.partial(self.__call__, obj)",valid
+q20065,d20065,1,python async function update state,"def async_update(self, event):
+        """"""New event for light.
+
+        Check that state is part of event.
+        Signal that light has updated state.
+        """"""
+        self.update_attr(event.get('state', {}))
+        super().async_update(event)",valid
+q20066,d20066,1,"python check if variable is float, int, boolean","def is_float(value):
+    """"""must be a float""""""
+    return isinstance(value, float) or isinstance(value, int) or isinstance(value, np.float64), float(value)",valid
+q20067,d20067,1,maximum list depth python,"def maxlevel(lst):
+    """"""Return maximum nesting depth""""""
+    maxlev = 0
+    def f(lst, level):
+        nonlocal maxlev
+        if isinstance(lst, list):
+            level += 1
+            maxlev = max(level, maxlev)
+            for item in lst:
+                f(item, level)
+    f(lst, 0)
+    return maxlev",valid
+q20068,d20068,1,ssis check if python is still running in vackground,"def inside_softimage():
+    """"""Returns a boolean indicating if the code is executed inside softimage.""""""
+    try:
+        import maya
+        return False
+    except ImportError:
+        pass
+    try:
+        from win32com.client import Dispatch as disp
+        disp('XSI.Application')
+        return True
+    except:
+        return False",valid
+q20069,d20069,1,python max length of one line,"def _multiline_width(multiline_s, line_width_fn=len):
+    """"""Visible width of a potentially multiline content.""""""
+    return max(map(line_width_fn, re.split(""[\r\n]"", multiline_s)))",valid
+q20070,d20070,1,how to get thousands of http requests asynchronously python,"def _async_requests(urls):
+    """"""
+    Sends multiple non-blocking requests. Returns
+    a list of responses.
+
+    :param urls:
+        List of urls
+    """"""
+    session = FuturesSession(max_workers=30)
+    futures = [
+        session.get(url)
+        for url in urls
+    ]
+    return [ future.result() for future in futures ]",valid
+q20071,d20071,1,python range function stack overflow,"def LinSpace(start, stop, num):
+    """"""
+    Linspace op.
+    """"""
+    return np.linspace(start, stop, num=num, dtype=np.float32),",valid
+q20072,d20072,1,python get last record in file,"def last(self):
+        """"""Get the last object in file.""""""
+        # End of file
+        self.__file.seek(0, 2)
+
+        # Get the last struct
+        data = self.get(self.length - 1)
+
+        return data",valid
+q20073,d20073,1,python network activity log on and log off,"def logout(self):
+        """"""
+            Logout from the remote server.
+        """"""
+        self.client.write('exit\r\n')
+        self.client.read_all()
+        self.client.close()",valid
+q20074,d20074,1,python list get index with default,"def list_get(l, idx, default=None):
+    """"""
+    Get from a list with an optional default value.
+    """"""
+    try:
+        if l[idx]:
+            return l[idx]
+        else:
+            return default
+    except IndexError:
+        return default",valid
+q20075,d20075,1,in a random generate sequence in python how do you retain a function,"def sometimesish(fn):
+    """"""
+    Has a 50/50 chance of calling a function
+    """"""
+    def wrapped(*args, **kwargs):
+        if random.randint(1, 2) == 1:
+            return fn(*args, **kwargs)
+
+    return wrapped",valid
+q20076,d20076,1,python strictredis redis password,"def get_connection(self, host, port, db):
+        """"""
+        Returns a ``StrictRedis`` connection instance.
+        """"""
+        return redis.StrictRedis(
+            host=host,
+            port=port,
+            db=db,
+            decode_responses=True
+        )",valid
+q20077,d20077,1,python dict to key string and value stirng,"def stringify_dict_contents(dct):
+    """"""Turn dict keys and values into native strings.""""""
+    return {
+        str_if_nested_or_str(k): str_if_nested_or_str(v)
+        for k, v in dct.items()
+    }",valid
+q20078,d20078,1,python update minify js file,"def minify(path):
+    """"""
+    Load a javascript file and minify.
+
+    Parameters
+    ------------
+    path: str, path of resource
+    """"""
+
+    if 'http' in path:
+        data = requests.get(path).content.decode(
+            'ascii', errors='ignore')
+    else:
+        with open(path, 'rb') as f:
+            # some of these assholes use unicode spaces -_-
+            data = f.read().decode('ascii',
+                                   errors='ignore')
+    # don't re- minify
+    if '.min.' in path:
+        return data
+
+    try:
+        return jsmin.jsmin(data)
+    except BaseException:
+        return data",valid
+q20079,d20079,1,how to deifne a rotation in python,"def earth_orientation(date):
+    """"""Earth orientation as a rotating matrix
+    """"""
+
+    x_p, y_p, s_prime = np.deg2rad(_earth_orientation(date))
+    return rot3(-s_prime) @ rot2(x_p) @ rot1(y_p)",valid
+q20080,d20080,1,python get average volume of audio,"def calc_volume(self, sample: np.ndarray):
+        """"""Find the RMS of the audio""""""
+        return sqrt(np.mean(np.square(sample)))",valid
+q20081,d20081,1,python split words in to list,"def tokenize_list(self, text):
+        """"""
+        Split a text into separate words.
+        """"""
+        return [self.get_record_token(record) for record in self.analyze(text)]",valid
+q20082,d20082,1,python how check int or float,"def is_float(value):
+    """"""must be a float""""""
+    return isinstance(value, float) or isinstance(value, int) or isinstance(value, np.float64), float(value)",valid
+q20083,d20083,1,write file python change text color,"def _write_color_colorama (fp, text, color):
+    """"""Colorize text with given color.""""""
+    foreground, background, style = get_win_color(color)
+    colorama.set_console(foreground=foreground, background=background,
+      style=style)
+    fp.write(text)
+    colorama.reset_console()",valid
+q20084,d20084,1,python get location of min/max,"def values(self):
+        """"""Gets the user enter max and min values of where the 
+        raster points should appear on the y-axis
+
+        :returns: (float, float) -- (min, max) y-values to bound the raster plot by
+        """"""
+        lower = float(self.lowerSpnbx.value())
+        upper = float(self.upperSpnbx.value())
+        return (lower, upper)",valid
+q20085,d20085,1,extract words from documents python,"def contains_extractor(document):
+    """"""A basic document feature extractor that returns a dict of words that the
+    document contains.""""""
+    tokens = _get_document_tokens(document)
+    features = dict((u'contains({0})'.format(w), True) for w in tokens)
+    return features",valid
+q20086,d20086,1,"python ""binary string"" to int","def _from_bytes(bytes, byteorder=""big"", signed=False):
+    """"""This is the same functionality as ``int.from_bytes`` in python 3""""""
+    return int.from_bytes(bytes, byteorder=byteorder, signed=signed)",valid
+q20087,d20087,1,python return index of object in a list,"def get_list_index(lst, index_or_name):
+    """"""
+    Return the index of an element in the list.
+
+    Args:
+        lst (list): The list.
+        index_or_name (int or str): The value of the reference element, or directly its numeric index.
+
+    Returns:
+        (int) The index of the element in the list.
+    """"""
+    if isinstance(index_or_name, six.integer_types):
+        return index_or_name
+
+    return lst.index(index_or_name)",valid
+q20088,d20088,1,l2 norm for array python,"def l2_norm(arr):
+    """"""
+    The l2 norm of an array is is defined as: sqrt(||x||), where ||x|| is the
+    dot product of the vector.
+    """"""
+    arr = np.asarray(arr)
+    return np.sqrt(np.dot(arr.ravel().squeeze(), arr.ravel().squeeze()))",valid
+q20089,d20089,1,how to fill linterrepter python,"def register(linter):
+    """"""Register the reporter classes with the linter.""""""
+    linter.register_reporter(TextReporter)
+    linter.register_reporter(ParseableTextReporter)
+    linter.register_reporter(VSTextReporter)
+    linter.register_reporter(ColorizedTextReporter)",valid
+q20090,d20090,1,how to check datatype of column in python,"def is_sqlatype_numeric(coltype: Union[TypeEngine, VisitableType]) -> bool:
+    """"""
+    Is the SQLAlchemy column type one that inherits from :class:`Numeric`,
+    such as :class:`Float`, :class:`Decimal`?
+    """"""
+    coltype = _coltype_to_typeengine(coltype)
+    return isinstance(coltype, sqltypes.Numeric)",valid
+q20091,d20091,1,python interactive window python is not defined,"def isInteractive():
+    """"""
+    A basic check of if the program is running in interactive mode
+    """"""
+    if sys.stdout.isatty() and os.name != 'nt':
+        #Hopefully everything but ms supports '\r'
+        try:
+            import threading
+        except ImportError:
+            return False
+        else:
+            return True
+    else:
+        return False",valid
+q20092,d20092,1,datetime add a month to a date python,"def start_of_month(val):
+    """"""
+    Return a new datetime.datetime object with values that represent
+    a start of a month.
+    :param val: Date to ...
+    :type val: datetime.datetime | datetime.date
+    :rtype: datetime.datetime
+    """"""
+    if type(val) == date:
+        val = datetime.fromordinal(val.toordinal())
+    return start_of_day(val).replace(day=1)",valid
+q20093,d20093,1,python correlation pearson coefficient,"def cor(y_true, y_pred):
+    """"""Compute Pearson correlation coefficient.
+    """"""
+    y_true, y_pred = _mask_nan(y_true, y_pred)
+    return np.corrcoef(y_true, y_pred)[0, 1]",valid
+q20094,d20094,1,how do i mae the cursor on python skinny again,"def hidden_cursor(self):
+        """"""Return a context manager that hides the cursor while inside it and
+        makes it visible on leaving.""""""
+        self.stream.write(self.hide_cursor)
+        try:
+            yield
+        finally:
+            self.stream.write(self.normal_cursor)",valid
+q20095,d20095,1,test the number of characters in python list,"def token_list_len(tokenlist):
+    """"""
+    Return the amount of characters in this token list.
+
+    :param tokenlist: List of (token, text) or (token, text, mouse_handler)
+                      tuples.
+    """"""
+    ZeroWidthEscape = Token.ZeroWidthEscape
+    return sum(len(item[1]) for item in tokenlist if item[0] != ZeroWidthEscape)",valid
+q20096,d20096,1,sent urlencoded payload in python,"def urlencoded(body, charset='ascii', **kwargs):
+    """"""Converts query strings into native Python objects""""""
+    return parse_query_string(text(body, charset=charset), False)",valid
+q20097,d20097,1,python setuptools command not found,"def main(argv, version=DEFAULT_VERSION):
+    """"""Install or upgrade setuptools and EasyInstall""""""
+    tarball = download_setuptools()
+    _install(tarball, _build_install_args(argv))",valid
+q20098,d20098,1,python ctypes load dll dependancies,"def _windowsLdmodTargets(target, source, env, for_signature):
+    """"""Get targets for loadable modules.""""""
+    return _dllTargets(target, source, env, for_signature, 'LDMODULE')",valid
+q20099,d20099,1,python create dictionray from a list of keys,"def encode_list(key, list_):
+    # type: (str, Iterable) -> Dict[str, str]
+    """"""
+    Converts a list into a space-separated string and puts it in a dictionary
+
+    :param key: Dictionary key to store the list
+    :param list_: A list of objects
+    :return: A dictionary key->string or an empty dictionary
+    """"""
+    if not list_:
+        return {}
+    return {key: "" "".join(str(i) for i in list_)}",valid
+q20100,d20100,1,python function to reduce image size,"def resize_by_area(img, size):
+  """"""image resize function used by quite a few image problems.""""""
+  return tf.to_int64(
+      tf.image.resize_images(img, [size, size], tf.image.ResizeMethod.AREA))",valid
+q20101,d20101,1,python filling missing values with fillna,"def fillna(series_or_arr, missing_value=0.0):
+    """"""Fill missing values in pandas objects and numpy arrays.
+
+    Arguments
+    ---------
+    series_or_arr : pandas.Series, numpy.ndarray
+        The numpy array or pandas series for which the missing values
+        need to be replaced.
+    missing_value : float, int, str
+        The value to replace the missing value with. Default 0.0.
+
+    Returns
+    -------
+    pandas.Series, numpy.ndarray
+        The numpy array or pandas series with the missing values
+        filled.
+    """"""
+
+    if pandas.notnull(missing_value):
+        if isinstance(series_or_arr, (numpy.ndarray)):
+            series_or_arr[numpy.isnan(series_or_arr)] = missing_value
+        else:
+            series_or_arr.fillna(missing_value, inplace=True)
+
+    return series_or_arr",valid
+q20102,d20102,1,how to count the number of objects in python,"def get_size(objects):
+    """"""Compute the total size of all elements in objects.""""""
+    res = 0
+    for o in objects:
+        try:
+            res += _getsizeof(o)
+        except AttributeError:
+            print(""IGNORING: type=%s; o=%s"" % (str(type(o)), str(o)))
+    return res",valid
+q20103,d20103,1,python cmd get dynamically added do methods to show up in help,"def do_help(self, arg):
+        """"""
+        Show help on all commands.
+        """"""
+        print(self.response_prompt, file=self.stdout)
+        return cmd.Cmd.do_help(self, arg)",valid
+q20104,d20104,1,how to change a dictionary to a numy array in python,"def C_dict2array(C):
+    """"""Convert an OrderedDict containing C values to a 1D array.""""""
+    return np.hstack([np.asarray(C[k]).ravel() for k in C_keys])",valid

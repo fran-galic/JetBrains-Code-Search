@@ -1,4 +1,4 @@
-from src.search_engine import EmbeddingSearchEngine
+from search_engine import EmbeddingSearchEngine
 
 def main():
     docs = [

@@ -1,5 +1,5 @@
 from typing import List, Dict, Any
-from src.indexers import GenericIndexer
+from indexers import GenericIndexer
 
 class EmbeddingSearchEngine:
     def __init__(self, model_name: str = "sentence-transformers/all-MiniLM-L6-v2", normalize: bool = True):

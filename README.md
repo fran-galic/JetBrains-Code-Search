@@ -66,45 +66,114 @@ JetBrains-Code-Search/
 
 ## Setup
 
-Create and activate a virtual environment:
+This project uses [`uv`](https://github.com/astral-sh/uv) for environment and dependency management based on `pyproject.toml`.
+
+### 1. Clone the repository
 
 ```bash
-python -m venv .venv
+git clone https://github.com/fran-galic/JetBrains-Code-Search.git
+cd JetBrains-Code-Search
+```
+
+### 2. Install `uv` (if not already installed)
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+### 3. Create and activate a virtual environment
+
+```bash
+uv venv
 source .venv/bin/activate
 ```
 
-Install dependencies:
+> You must activate the virtual environment manually before installing dependencies or running scripts.
+
+### 4. Install project dependencies
 
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
 
-or with `uv`:
-
-```bash
-uv pip install -r requirements.txt
-```
+> There is no `requirements.txt`. All dependencies are managed via `pyproject.toml` and resolved into `uv.lock`.
 
 ---
 
 ## Usage
 
-### Build Index and Run Search
+You can interact with the project either by running scripts manually or using the provided `Makefile`.
+
+### Option A: Manual Execution
+
+#### Run Demo (Build Index and Search)
 
 ```bash
-python scripts/build_index_demo.py
+PYTHONPATH=./src uv run python3 scripts/build_index_demo.py
 ```
 
-### Run Evaluation
+#### Run Evaluation on CoSQA Dataset
 
 ```bash
-python scripts/run_evaluation.py
+PYTHONPATH=./src uv run python3 scripts/run_evaluation.py --path=data/cosqa_splits/cosqa_test_merged.csv --model-name=models/fine_tuned_model/cosqa_mnr
 ```
 
-### Fine-Tune Model
+#### Fine-Tune the Model
 
 ```bash
-python scripts/run_training.py
+PYTHONPATH=./src uv run python3 scripts/run_training.py \
+  --train=data/cosqa_splits/cosqa_train_merged.csv \
+  --output=models/fine_tuned_model/cosqa_mnr \
+  --epochs=2 \
+  --batch-size=16 \
+  --model-name=sentence-transformers/all-MiniLM-L6-v2
+```
+
+---
+
+### Option B: Using Makefile
+
+A `Makefile` is provided to streamline common tasks. You can invoke the following commands from the project root.
+
+#### Build and Run Semantic Search Demo
+
+```bash
+make run-demo
+```
+
+#### Evaluate Model on Test Set
+
+```bash
+make eval-dataset
+```
+
+Uses:
+- test set: `data/cosqa_splits/cosqa_test_merged.csv`
+- model: `sentence-transformers/all-MiniLM-L6-v2` (or a fine-tuned model)
+
+#### Train Model with Default Parameters
+
+```bash
+make train-model
+```
+
+You can override parameters on the fly:
+
+```bash
+make train-model epochs=3 batch=32 model=models/fine_tuned_model/cosqa_mnr
+```
+
+#### Makefile Default Parameters
+
+```makefile
+train  ?= data/cosqa_splits/cosqa_train_merged.csv
+valid  ?= data/cosqa_splits/cosqa_valid_merged.csv
+test   ?= data/cosqa_splits/cosqa_test_merged.csv
+output ?= models/fine_tuned_model/cosqa_mnr
+epochs ?= 2
+batch  ?= 16
+model  ?= sentence-transformers/all-MiniLM-L6-v2
+loss   ?= mnr
 ```
 
 ---

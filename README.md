@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project implements a semantic code search engine based on transformer-generated sentence embeddings, fine-tuned and evaluated using the [CoSQA dataset](https://huggingface.co/datasets/cosqa). The goal is to retrieve relevant code snippets given a natural language query.
+This project implements a semantic code search engine based on transformer-generated sentence embeddings, fine-tuned and evaluated using the [CoSQA dataset](https://huggingface.co/datasets/CoIR-Retrieval/cosqa). The goal is to retrieve relevant code snippets given a natural language query.
 
 Although completed by a single contributor, this solution is written with scalability and collaboration in mind. Each design decision is explicitly justified, with components structured in a modular and extensible way.
 
